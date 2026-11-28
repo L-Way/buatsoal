@@ -51,7 +51,7 @@ input,select,textarea,.ed{font-size:16px}.ed{min-height:96px;padding:10px 12px}.
 <main>
 <section><h2>1. Identitas soal</h2><div class="g">
 <label>Format blanko<select id="f_tpl"><option value="v1">Versi 1 (soal 2 kolom)</option><option value="ma">Versi MA 2 (soal 1 kolom)</option></select></label>
-<label>Tahun ajaran<input id="f_ta" placeholder="2026/2027"></label>
+<label>Tahun ajaran<select id="f_ta"></select></label>
 <label>Semester<select id="f_sem"><option>Ganjil</option><option>Genap</option></select></label>
 <label>Jenis ujian<select id="f_jenis"><option>PAS</option><option>PTS</option><option>Ujian Madrasah</option><option>Ulangan Harian</option><option>Lainnya</option></select></label>
 <label>Mata pelajaran *<input id="f_mapel" maxlength="60" placeholder="Pendidikan Agama Islam"></label>
@@ -473,7 +473,7 @@ function pratinjau(){const{mc,es}=cek(),h=SOAL.html,im=it=>it.img?'<div><img src
  $('#pvm').classList.add('on')}
 function kunci(){const mc=S.mc.filter(x=>x.q.trim()),w=window.open('','_blank');if(!w){toast('Izinkan pop-up untuk mencetak kunci jawaban.','err');return}
  w.document.write('<title>Kunci Jawaban</title><style>body{font:14px Georgia,serif;padding:24px}table{border-collapse:collapse}td,th{border:1px solid #333;padding:4px 12px}</style><h3>Kunci Jawaban '+esc(S.jenis)+' '+esc(S.mapel)+' Kelas '+esc(S.kelas)+'</h3><p>'+esc(S.sem)+' '+esc(S.ta)+' • '+esc(S.guru)+'</p><table><tr><th>No</th><th>Kunci</th></tr>'+mc.map((q,i)=>'<tr><td>'+(i+1)+'</td><td>'+(q.k||'-')+'</td></tr>').join('')+'</table><script>setTimeout(()=>print(),300)<\/script>');w.document.close()}
-function init(){['mapel','kelas','guru'].forEach(k=>bind('f_'+k,k));bind('f_ta','ta');bind('f_waktu','waktu',1);$('#f_sem').value=S.sem;$('#f_jenis').value=S.jenis;$('#f_tpl').value=S.tpl;$('#f_nopt').value=S.nOpt;$('#f_huruf').value=S.huruf||'latin';$('#f_angka').value=S.angka||'latin';$('#f_uk').value=S.ukArab==null?'14':S.ukArab;$('#f_petPG').value=S.petPG;$('#f_petES').value=S.petES;$('#f_guru').onblur=function(){const v=rapikanGuru(this.value);if(v!==this.value){this.value=v;S.guru=v;save()}};rapikanSemua();draw()}
+function init(){['mapel','kelas','guru'].forEach(k=>bind('f_'+k,k));{const e=$('#f_ta'),c=TA0;let h='';for(let y=c;y>=Math.max(2015,c-9);y--)h+='<option>'+y+'/'+(y+1)+'</option>';e.innerHTML=h;if(parseInt(S.ta)>c||!/^\d{4}\/\d{4}$/.test(S.ta||''))S.ta=c+'/'+(c+1);else if(![...e.options].some(o=>o.value===S.ta))e.insertAdjacentHTML('beforeend','<option>'+S.ta+'</option>')}bind('f_ta','ta');bind('f_waktu','waktu',1);$('#f_sem').value=S.sem;$('#f_jenis').value=S.jenis;$('#f_tpl').value=S.tpl;$('#f_nopt').value=S.nOpt;$('#f_huruf').value=S.huruf||'latin';$('#f_angka').value=S.angka||'latin';$('#f_uk').value=S.ukArab==null?'14':S.ukArab;$('#f_petPG').value=S.petPG;$('#f_petES').value=S.petES;$('#f_guru').onblur=function(){const v=rapikanGuru(this.value);if(v!==this.value){this.value=v;S.guru=v;save()}};rapikanSemua();draw()}
 window.onload=()=>{edInit();$('#f_sem').onchange=e=>{S.sem=e.target.value;save()};$('#f_jenis').onchange=e=>{S.jenis=e.target.value;save()};$('#f_tpl').onchange=e=>{S.tpl=e.target.value;save()};$('#f_nopt').onchange=e=>{S.nOpt=+e.target.value;draw()};$('#f_huruf').onchange=e=>{S.huruf=e.target.value;save()};$('#f_angka').onchange=e=>{S.angka=e.target.value;save()};$('#f_uk').onchange=e=>{S.ukArab=e.target.value;save()};
  $('#f_petPG').oninput=e=>{S.petPG=e.target.value;save()};$('#f_petES').oninput=e=>{S.petES=e.target.value;save()};init()};
 
