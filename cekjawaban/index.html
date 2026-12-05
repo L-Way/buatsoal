@@ -1,51 +1,66 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pembaca Lembar Jawaban</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0f766e"><title>Pembaca Lembar Jawaban</title>
 <style>
-:root{--bg:#f4f7f5;--card:#fff;--tx:#18241e;--mu:#5b6b62;--bd:#d5dfd9;--pr:#0f766e;--ok:#15803d;--okb:#dcfce7;--no:#b91c1c;--nob:#fee2e2;--rg:#b45309;--rgb:#fef3c7}
-@media(prefers-color-scheme:dark){:root{--bg:#101714;--card:#18221d;--tx:#e8f0ec;--mu:#9bb0a5;--bd:#2c3b33;--pr:#2dd4bf;--ok:#4ade80;--okb:#14351f;--no:#f87171;--nob:#3b1818;--rg:#fbbf24;--rgb:#3a2d0c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,Arial,sans-serif}
-header{padding:16px 16px 4px;max-width:1100px;margin:auto}h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:var(--mu);font-size:13px}
-main{max-width:1100px;margin:auto;padding:8px 16px 90px;display:grid;gap:12px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}h2{margin:0 0 8px;font-size:15px}
-textarea{width:100%;border:1px solid var(--bd);border-radius:8px;padding:8px;background:var(--bg);color:var(--tx);font:14px monospace}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}select{padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
-button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:9px;padding:9px 14px;font:inherit;font-weight:600;cursor:pointer;display:inline-block}
-.pri{background:var(--pr);color:#fff;border-color:var(--pr)}@media(prefers-color-scheme:dark){.pri{color:#04201c}}
-.mu{color:var(--mu);font-size:13px}#msg{font-size:14px}#msg.e{color:var(--no);font-weight:600}
-.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}.sum div{border-radius:10px;padding:10px;text-align:center;font-size:13px;font-weight:600}.sum b{display:block;font-size:30px;line-height:1.1}
+:root{--bg:#f1f5f3;--card:#fff;--tx:#17231d;--mu:#5a6a61;--bd:#d3ddd7;--pr:#0f766e;--prt:#fff;--ok:#15803d;--okb:#dcfce7;--no:#b91c1c;--nob:#fee2e2;--rg:#b45309;--rgb:#fef3c7;--in:#f7faf8}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1613;--card:#18221d;--tx:#e8f0ec;--mu:#9bb0a5;--bd:#2c3b33;--pr:#2dd4bf;--prt:#04201c;--ok:#4ade80;--okb:#14351f;--no:#f87171;--nob:#3b1818;--rg:#fbbf24;--rgb:#3a2d0c;--in:#101914}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+header{max-width:960px;margin:auto;padding:18px 16px 6px}h1{margin:0;font-size:21px;line-height:1.2}header p{margin:4px 0 0;color:var(--mu);font-size:14px}
+main{max-width:960px;margin:auto;padding:8px 12px calc(110px + env(safe-area-inset-bottom));display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;min-width:0}
+h2{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:10px}h2 .n{font-style:normal;background:var(--pr);color:var(--prt);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px}
+h3{margin:0;font-size:14px}.mu{color:var(--mu);font-size:13.5px}
+textarea,select,input[type=number]{width:100%;border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--in);color:var(--tx);font-family:inherit;font-size:16px;line-height:1.4}
+textarea{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.5px;resize:vertical;min-height:84px}textarea:focus,select:focus,input:focus{outline:2px solid var(--pr);outline-offset:1px}
+.kr{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}.kr label{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mu)}.kr select{width:auto;padding:8px 10px}
+details>summary{cursor:pointer;list-style:none;font-weight:700;padding:10px 0;display:flex;align-items:center;gap:8px;min-height:44px}details>summary::-webkit-details-marker{display:none}details>summary em{font-style:normal;font-size:13px;border:1.5px solid currentColor;border-radius:99px;padding:0 9px;margin-left:auto}details>summary::after{content:"▾";color:var(--mu)}details[open]>summary::after{content:"▴"}
+.nl{border-top:1px solid var(--bd);margin-top:4px}.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}.fg label{font-size:13px;color:var(--mu);display:grid;gap:4px}
+button,.btn{border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:12px;padding:12px 16px;min-height:48px;font-family:inherit;font-weight:600;font-size:16px;line-height:1.2;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;touch-action:manipulation}
+.blk{display:flex;width:100%;margin-top:10px}.pri{background:var(--pr);color:var(--prt);border-color:var(--pr)}.big{min-height:56px;font-size:17px}button:active,.btn:active{filter:brightness(.92)}
+#msg{margin-top:10px;font-size:14.5px;border-radius:10px}#msg.e{background:var(--nob);color:var(--no);padding:10px 12px;font-weight:600}#msg.w{background:var(--rgb);color:var(--rg);padding:10px 12px;font-weight:600}
+.tips{margin:12px 0 0;padding-left:20px;color:var(--mu);font-size:13.5px}.tips li{margin:2px 0}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}.sum div{border-radius:12px;padding:10px 4px;text-align:center;font-size:13px;font-weight:700}.sum b{display:block;font-size:30px;line-height:1.1}
 .sb{background:var(--okb);color:var(--ok)}.ss{background:var(--nob);color:var(--no)}.sr{background:var(--rgb);color:var(--rg)}
-.skor{font-size:16px;margin:4px 0 10px}.skor b{font-size:22px}.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700;margin-left:6px}
-.gr{margin:8px 0 2px;font-size:13px;font-weight:700}.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:4px 9px;border-radius:8px;font-size:13px;font-weight:600;border:1.5px solid;background:var(--card);cursor:pointer}
+.tag{display:inline-block;border-radius:99px;padding:3px 11px;font-size:12.5px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 10px}.chip{padding:8px 12px;min-height:40px;border-radius:10px;font-size:14.5px;font-weight:700;border:1.5px solid;background:var(--card)}
 .chip.b{color:var(--ok);border-color:var(--ok)}.chip.s{color:var(--no);border-color:var(--no)}.chip.r{color:var(--rg);border-color:var(--rg);border-style:dashed}
-.views{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:760px){.views{grid-template-columns:1fr}}
-canvas{width:100%;height:auto;border:1px solid var(--bd);border-radius:8px;background:#fff;display:block}.views h3{margin:0 0 4px;font-size:13px;color:var(--mu)}
-#rs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--pr);padding:12px 16px;box-shadow:0 -4px 16px #0004}
-#rs .in{max-width:1100px;margin:auto}#rs .ls button{min-width:48px;font-size:17px;margin:4px 4px 0 0}
+summary.r{color:var(--rg)}summary.s{color:var(--no)}summary.b{color:var(--ok)}.g{border-top:1px solid var(--bd)}
+.vh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.sm{min-height:38px;padding:7px 12px;font-size:14px}
+.views{display:grid;gap:14px}.zw{overflow-x:auto;border:1px solid var(--bd);border-radius:10px;-webkit-overflow-scrolling:touch}canvas{width:100%;height:auto;display:block;background:#fff}.views.zoom canvas{width:230%}
+.views h3{margin:0 0 6px}.leg{margin:0 0 8px}
+@media(min-width:900px){.views{grid-template-columns:1fr 1fr}}
+#rs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--pr);padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0005;z-index:9;border-radius:16px 16px 0 0}
+#rs .in{max-width:960px;margin:auto}#rt{display:block;margin-bottom:10px;font-size:15px}#rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px}#rl button{min-height:54px;font-size:19px}#rl .t{font-size:15px;grid-column:span 2}
 [hidden]{display:none!important}
 </style></head><body>
-<header><h1>Pembaca Lembar Jawaban</h1><p>Memeriksa pilihan ganda (silang X) dari foto lembar jawaban. Tidak ada data siswa yang disimpan.</p></header>
+<header><h1>Pembaca Lembar Jawaban</h1><p>Periksa pilihan ganda (silang X) dari foto lembar. Tidak ada data siswa yang disimpan.</p></header>
 <main>
-<section class="card"><h2>1. Kunci jawaban</h2>
-<textarea id="kunci" rows="3" placeholder="Ketik atau tempel kunci, contoh: ABCDABCD... atau 1-A, 2-C, 3-B ..."></textarea>
-<div class="row"><label>Pilihan per soal <select id="opsi"><option>4</option><option selected>5</option></select></label><button id="bk" class="pri">Simpan kunci</button><span id="ki" class="mu"></span></div></section>
-<section class="card"><h2>2. Lembar siswa</h2>
-<div class="row" style="margin:0"><label class="btn pri">Ambil foto<input id="f1" type="file" accept="image/*" capture="environment" hidden></label><label class="btn">Pilih dari galeri<input id="f2" type="file" accept="image/*" hidden></label><span id="msg"></span></div>
-<p class="mu" style="margin:8px 0 0">Foto terang, tegak lurus, seluruh lembar masuk bingkai (empat tanda hitam di sudut harus terlihat).</p></section>
+<section class="card"><h2><i class="n">1</i>Kunci jawaban</h2>
+<textarea id="kunci" rows="3" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Ketik atau tempel kunci, contoh: ABCDABCD… atau 1-A, 2-C, 3-B …"></textarea>
+<div class="kr"><span id="ki" class="mu"></span><label>Pilihan per soal <select id="opsi"><option>4</option><option selected>5</option></select></label></div>
+<details class="nl"><summary>Rumus nilai</summary><div class="fg"><label>Nilai maksimal<input id="nmax" type="number" inputmode="decimal" min="1" value="100"></label><label>Poin per benar<input id="npt" type="number" inputmode="decimal" step="any" min="0" placeholder="otomatis"></label><label>Kurang per salah<input id="nkr" type="number" inputmode="decimal" step="any" min="0" value="0"></label><label>Pembulatan<select id="nbl"><option value="0">bulat</option><option value="1">1 desimal</option></select></label></div><p class="mu" style="margin:0 0 6px">Otomatis: benar ÷ jumlah soal × maksimal. Nomor kosong tidak dikurangi.</p></details>
+<button id="bk" class="pri blk">Simpan kunci</button></section>
+<section class="card"><h2><i class="n">2</i>Lembar siswa</h2>
+<label class="btn pri blk big" style="margin-top:0">Ambil foto lembar<input id="f1" type="file" accept="image/*" capture="environment" hidden></label>
+<label class="btn blk">Pilih dari galeri<input id="f2" type="file" accept="image/*" hidden></label>
+<div id="msg" role="status" aria-live="polite"></div>
+<ul class="tips"><li>Foto terang dan tegak lurus</li><li>Seluruh lembar masuk bingkai</li><li>Empat kotak hitam di sudut harus terlihat</li><li>Gambar diperjelas dan dipertajam otomatis</li></ul></section>
 <section id="hs" hidden>
-<div class="card"><div class="sum"><div class="sb"><b id="nb">0</b>✓ Benar</div><div class="ss"><b id="ns">0</b>✗ Salah</div><div class="sr"><b id="nr">0</b>? Ragu</div></div>
-<div class="skor" id="sk"></div>
-<div class="gr" style="color:var(--rg)">? Ragu (ketuk nomor lalu pilih jawaban)</div><div class="chips" id="lr"></div>
-<div class="gr" style="color:var(--no)">✗ Salah (jawaban siswa → kunci)</div><div class="chips" id="ls"></div>
-<div class="gr" style="color:var(--ok)">✓ Benar</div><div class="chips" id="lb"></div>
-<div class="row"><button id="nx" class="pri">Pindai lembar berikutnya</button></div></div>
-<div class="card"><div class="views"><div><h3>Foto (diluruskan)</h3><canvas id="ca"></canvas></div><div><h3>Hasil pembacaan — hijau benar, merah salah (garis putus = kunci), kuning ragu</h3><canvas id="cb"></canvas></div></div></div>
+<div class="card"><div id="sk"></div>
+<div class="sum"><div class="sb"><b id="nb">0</b>✓ Benar</div><div class="ss"><b id="ns">0</b>✗ Salah</div><div class="sr"><b id="nr">0</b>? Ragu</div></div>
+<details class="g" open><summary class="r"><span>? Ragu — ketuk untuk memilih</span><em id="cr">0</em></summary><div class="chips" id="lr"></div></details>
+<details class="g" open><summary class="s"><span>✗ Salah — siswa → kunci</span><em id="cs">0</em></summary><div class="chips" id="ls"></div></details>
+<details class="g"><summary class="b"><span>✓ Benar</span><em id="cb2">0</em></summary><div class="chips" id="lb"></div></details>
+<button id="nx" class="pri blk big">Pindai lembar berikutnya</button></div>
+<div class="card"><div class="vh"><h3>Hasil pembacaan</h3><button id="zm" class="sm">Perbesar</button></div>
+<p class="mu leg">Hijau = benar · merah = salah (garis putus hijau = kunci) · kuning = ragu. Ketuk baris untuk mengubah jawaban.</p>
+<div class="views" id="vw"><div><div class="zw"><canvas id="cb"></canvas></div></div><div><h3>Foto diluruskan dan dipertajam</h3><div class="zw" style="margin-top:6px"><canvas id="ca"></canvas></div></div></div></div>
 </section></main>
-<div id="rs" hidden><div class="in"><b id="rt"></b><div class="ls" id="rl"></div></div></div>
+<div id="rs" hidden><div class="in"><b id="rt"></b><div id="rl"></div></div></div>
 <script>
 const $=s=>document.querySelector(s),S=6,PW=210*S,PH=297*S,MK=[[7.5,7.5],[202.5,7.5],[202.5,289.5],[7.5,289.5]],LT='ABCDE';
 let KEY=[],OP=5,R=null,RECT=null,CR=null,SEL=-1;
-const msg=(t,e)=>{const m=$('#msg');m.textContent=t;m.className=e?'e':''};
+const msg=(t,e)=>{const m=$('#msg');m.textContent=t;m.className=e?'e':t?'w':''};
 /* ---- kunci ---- */
 function parseKey(t){const d=/\d/.test(t);let k=[];
  if(d){let m;const re=/(\d+)\s*[-.:)=]?\s*([A-Ea-e])(?![A-Za-z])/g;while((m=re.exec(t)))k[+m[1]-1]=m[2].toUpperCase();k=Array.from(k)}
@@ -54,7 +69,7 @@ function parseKey(t){const d=/\d/.test(t);let k=[];
 function setKey(){const k=parseKey($('#kunci').value);if(!k){$('#ki').textContent='Kunci tidak terbaca. Pakai huruf A–E saja, atau format 1-A, 2-B, ...';return false}
  KEY=k;OP=+$('#opsi').value;if(k.includes('E')&&OP<5){OP=5;$('#opsi').value=5}
  $('#ki').textContent=KEY.length+' soal tersimpan';try{localStorage.setItem('pj_k',$('#kunci').value);localStorage.setItem('pj_o',OP)}catch(e){}return true}
-$('#bk').onclick=setKey;
+$('#bk').onclick=setKey;$('#kunci').oninput=()=>{const k=parseKey($('#kunci').value);$('#ki').textContent=k?k.length+' soal terbaca':($('#kunci').value.trim()?'Hanya huruf A–E, atau format 1-A, 2-B':'')};
 try{const v=localStorage.getItem('pj_k');if(v){$('#kunci').value=v;$('#opsi').value=localStorage.getItem('pj_o')||5;setKey()}}catch(e){}
 /* ---- pengolahan gambar ---- */
 function gray(d){const n=d.length>>2,g=new Uint8Array(n);for(let i=0,j=0;i<n;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;return g}
@@ -78,6 +93,14 @@ function warp(sd,sw,sh,H){const out=new ImageData(PW,PH),o=out.data;for(let y=0;
  if(u<0||v<0||u>=sw-1||v>=sh-1){o[i]=o[i+1]=o[i+2]=255;continue}
  const x0=u|0,y0=v|0,fx=u-x0,fy=v-y0,p=(y0*sw+x0)*4,q=p+sw*4;for(let c=0;c<3;c++)o[i+c]=sd[p+c]*(1-fx)*(1-fy)+sd[p+4+c]*fx*(1-fy)+sd[q+c]*(1-fx)*fy+sd[q+4+c]*fx*fy}return out}
 function clus(v,gap){v=[...v].sort((a,b)=>a-b);const r=[];let c=[v[0]];for(let i=1;i<v.length;i++){if(v[i]-v[i-1]>gap){r.push(c);c=[]}c.push(v[i])}r.push(c);return r.map(a=>a.reduce((s,x)=>s+x,0)/a.length)}
+function blur(g,w,h,r){const t=new Float32Array(w*h),o=new Float32Array(w*h),k=2*r+1,cl=(v,m)=>v<0?0:v>m?m:v;
+ for(let y=0;y<h;y++){const b=y*w;let s=0;for(let x=-r;x<=r;x++)s+=g[b+cl(x,w-1)];for(let x=0;x<w;x++){t[b+x]=s/k;s+=g[b+cl(x+r+1,w-1)]-g[b+cl(x-r,w-1)]}}
+ for(let x=0;x<w;x++){let s=0;for(let y=-r;y<=r;y++)s+=t[cl(y,h-1)*w+x];for(let y=0;y<h;y++){o[y*w+x]=s/k;s+=t[cl(y+r+1,h-1)*w+x]-t[cl(y-r,h-1)*w+x]}}return o}
+/* perjelas otomatis: regangkan kontras lalu pertajam (unsharp mask) */
+function enhance(g){const n=g.length,H=new Uint32Array(256);for(let i=0;i<n;i+=3)H[g[i]]++;const tot=Math.ceil(n/3);let a=0,lo=0,hi=255;
+ for(let v=0;v<256;v++){a+=H[v];if(a>=tot*.01){lo=v;break}}a=0;for(let v=255;v>=0;v--){a+=H[v];if(a>=tot*.25){hi=v;break}}
+ hi=Math.max(hi,lo+60);const f=new Uint8Array(n),sc=255/(hi-lo);for(let i=0;i<n;i++){const v=(g[i]-lo)*sc;f[i]=v<0?0:v>255?255:v}
+ const bl=blur(f,PW,PH,2),o=new Uint8Array(n);for(let i=0;i<n;i++){const v=f[i]+AMT*(f[i]-bl[i]);o[i]=v<0?0:v>255?255:v}return o}
 function sharp(g,x0,y0,x1,y1){let s=0,s2=0,n=0;for(let y=y0+1;y<y1;y+=2)for(let x=x0+1;x<x1;x+=2){const i=y*PW+x,l=4*g[i]-g[i-1]-g[i+1]-g[i-PW]-g[i+PW];s+=l;s2+=l*l;n++}return s2/n-(s/n)**2}
 /* ---- baca lembar ---- */
 async function baca(file){
@@ -87,16 +110,17 @@ async function baca(file){
  const sc=Math.min(1,2000/Math.max(bm.width,bm.height)),w=Math.round(bm.width*sc),h=Math.round(bm.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bm,0,0,w,h);
  const sd=x.getImageData(0,0,w,h).data,mk=findMarks(gray(sd),w,h);
  if(!mk){msg('Empat tanda hitam di sudut lembar tidak terbaca (foto terpotong, gelap, atau miring parah). Foto ulang.',1);return}
- const out=warp(sd,w,h,homog(MK.map(p=>[p[0]*S,p[1]*S]),mk));RECT=document.createElement('canvas');RECT.width=PW;RECT.height=PH;RECT.getContext('2d').putImageData(out,0,0);
- const g=gray(out.data),bb=bin(g,PW,PH,41,18),dd=dil(bb,PW,PH),ring=c=>{let t=0,n=0;for(let k=3;k<c.w-3;k++){t+=dd[(c.y0+2)*PW+c.x0+k]+dd[(c.y1-2)*PW+c.x0+k]+dd[(c.y0+k)*PW+c.x0+2]+dd[(c.y0+k)*PW+c.x1-2];n+=4}return t/n>.85},
+ const out=warp(sd,w,h,homog(MK.map(p=>[p[0]*S,p[1]*S]),mk));
+ const g0=gray(out.data),g=enhance(g0),bb=bin(g,PW,PH,41,18),dd=dil(bb,PW,PH),ring=c=>{let t=0,n=0;for(let k=3;k<c.w-3;k++){t+=dd[(c.y0+2)*PW+c.x0+k]+dd[(c.y1-2)*PW+c.x0+k]+dd[(c.y0+k)*PW+c.x0+2]+dd[(c.y0+k)*PW+c.x1-2];n+=4}return t/n>.85},
  bx=label(dd,PW,PH,60).filter(c=>c.w>=27&&c.w<=36&&c.h>=27&&c.h<=36&&Math.abs(c.w-c.h)<=4&&c.cx>10*S&&c.cx<200*S&&c.cy>10*S&&c.cy<287*S&&ring(c));
+ RECT=document.createElement('canvas');RECT.width=PW;RECT.height=PH;{const im=new ImageData(PW,PH),d=im.data;for(let i=0;i<g.length;i++){d[i*4]=d[i*4+1]=d[i*4+2]=g[i];d[i*4+3]=255}RECT.getContext('2d').putImageData(im,0,0)}
  const n=KEY.length;
  if(bx.length<n*OP*.5){msg('Kotak jawaban tidak terbaca. Mungkin foto buram atau jumlah soal/pilihan di kunci berbeda dari lembar. Foto ulang.',1);return}
  const xs=clus(bx.map(b=>b.cx),12),ys=clus(bx.map(b=>b.cy),12);
  const lc=xs.length/OP;if(!Number.isInteger(lc)||lc<1||lc>5||ys.length*lc<n){msg(Number.isInteger(lc)&&lc>=1&&lc<=5?'Lembar ini hanya memuat '+ys.length*lc+' soal, tetapi kunci Anda '+n+' soal. Periksa kunci atau pilihan per soal (4/5).':'Kotak jawaban tidak terbaca utuh ('+xs.length+' kolom × '+ys.length+' baris). Cek pilihan per soal (4/5) atau foto ulang yang lebih jelas.',1);return}
  const cols=lc,rows=ys.length;
  const gx0=xs[0]-70,gy0=ys[0]-30,gx1=xs[xs.length-1]+40,gy1=ys[ys.length-1]+30;
- if(sharp(g,Math.round(xs[0]),Math.round(ys[0]),Math.round(xs[xs.length-1]),Math.round(ys[ys.length-1]))<SHARP){msg('Foto terlalu buram untuk dinilai dengan yakin. Foto ulang.',1);return}
+ if(sharp(g0,Math.round(xs[0]),Math.round(ys[0]),Math.round(xs[xs.length-1]),Math.round(ys[ys.length-1]))<SHARP){msg('Foto terlalu buram untuk dinilai dengan yakin. Foto ulang.',1);return}
  const ink=[];for(let q=0;q<n;q++){const c=(q/rows)|0,r=q%rows;ink.push(Array.from({length:OP},(_,i)=>{const cx=Math.round(xs[c*OP+i]),cy=Math.round(ys[r]);let d=0,t=0;for(let y=cy-10;y<=cy+10;y++)for(let x=cx-10;x<=cx+10;x++){t++;d+=bb[y*PW+x]}return d/t}))}
  const base=Array.from({length:OP},(_,i)=>{const a=ink.map(r=>r[i]).sort((p,q)=>p-q);return a[a.length>>1]});
  const T1=.10,T2=.045,qs=ink.map(r=>{const sc=r.map((v,i)=>v-base[i]),o=sc.map((v,i)=>i).sort((a,b)=>sc[b]-sc[a]),t=sc[o[0]],s=sc[o[1]],top=LT[o[0]];
@@ -106,14 +130,18 @@ async function baca(file){
   return{ans:null,st:'ragu',why:'kosong',cand:[]}});
  R={n,cols,rows,xs,ys,q:qs,crop:[Math.max(0,gx0),Math.max(0,gy0),Math.min(PW,gx1),Math.min(PH,gy1)]};
  msg(cols*rows>n?'Lembar memuat '+cols*rows+' kotak soal; yang dinilai nomor 1–'+n+' sesuai kunci.':'');$('#hs').hidden=false;render();$('#hs').scrollIntoView({behavior:'smooth'})}
-const SHARP=25;
+const SHARP=25;var AMT=1.4;
 ['f1','f2'].forEach(i=>$('#'+i).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)baca(f).catch(er=>msg('Gagal membaca: '+er.message,1))});
+/* ---- nilai ---- */
+function nilai(b,sl,n){const mx=+$('#nmax').value||100,pt=$('#npt').value!==''?+$('#npt').value:mx/n,kr=+$('#nkr').value||0;let v=Math.min(mx,Math.max(0,b*pt-sl*kr));return $('#nbl').value==='1'?Math.round(v*10)/10:Math.round(v)}
+try{const z=JSON.parse(localStorage.getItem('pj_n')||'{}');for(const k in z)$('#'+k).value=z[k]}catch(e){}
+['nmax','npt','nkr','nbl'].forEach(i=>$('#'+i).oninput=$('#'+i).onchange=()=>{try{const z={};['nmax','npt','nkr','nbl'].forEach(k=>z[k]=$('#'+k).value);localStorage.setItem('pj_n',JSON.stringify(z))}catch(e){}if(R)render()});
 /* ---- tampilan ---- */
 const st=q=>{const r=R.q[q];return r.st==='ragu'?'r':r.ans===KEY[q]?'b':'s'};
 function render(){const L={b:[],s:[],r:[]};for(let q=0;q<R.n;q++)L[st(q)].push(q);
- $('#nb').textContent=L.b.length;$('#ns').textContent=L.s.length;$('#nr').textContent=L.r.length;
- const nl=Math.round(L.b.length/R.n*100),fin=!L.r.length;
- $('#sk').innerHTML=(fin?'Skor akhir: ':'Skor sementara: ')+'<b>'+L.b.length+' / '+R.n+'</b> benar · nilai <b>'+nl+'</b>'+(fin?'<span class="tag sb">Final</span>':'<span class="tag sr">Selesaikan '+L.r.length+' nomor ragu</span>');
+ $('#cr').textContent=L.r.length;$('#cs').textContent=L.s.length;$('#cb2').textContent=L.b.length;$('#nb').textContent=L.b.length;$('#ns').textContent=L.s.length;$('#nr').textContent=L.r.length;
+ const sw=L.s.filter(q=>R.q[q].ans).length,fin=!L.r.length,nl=nilai(L.b.length,sw,R.n),lo=nilai(L.b.length,sw+L.r.length,R.n),hi=nilai(L.b.length+L.r.length,sw,R.n),mx=+$('#nmax').value||100;
+ $('#sk').innerHTML='<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="mu">'+(fin?'Nilai akhir':'Nilai sementara')+'</span><b style="font-size:44px;line-height:1">'+nl+'</b><span>/ '+mx+'</span>'+(fin?'<span class="tag sb">Final</span>':'<span class="tag sr">Selesaikan '+L.r.length+' nomor ragu</span>')+'</div><div class="mu">'+L.b.length+' dari '+R.n+' soal benar'+(fin?'':' · kisaran nilai '+lo+'–'+hi+' setelah semua ragu selesai')+'</div>';
  const chip=(q,c,t)=>'<button class="chip '+c+'" onclick="pick('+q+')">'+(q+1)+(t?' · '+t:'')+'</button>',ans=q=>R.q[q].ans||'kosong';
  $('#lr').innerHTML=L.r.map(q=>chip(q,'r',R.q[q].why+(R.q[q].cand.length?' ('+R.q[q].cand.join('/')+'?)':''))).join('')||'<span class="mu">Tidak ada.</span>';
  $('#ls').innerHTML=L.s.map(q=>chip(q,'s',ans(q)+'→'+KEY[q])).join('')||'<span class="mu">Tidak ada.</span>';
@@ -129,7 +157,8 @@ function draw(){const[x0,y0,x1,y1]=R.crop,w=x1-x0,h=y1-y0;for(const id of['ca','
  $('#cb').onclick=e=>{const c=$('#cb'),b=c.getBoundingClientRect(),px=(e.clientX-b.left)*c.width/b.width+x0,py=(e.clientY-b.top)*c.height/b.height+y0;
   const r=R.ys.reduce((m,y,i)=>Math.abs(y-py)<Math.abs(R.ys[m]-py)?i:m,0),cl=R.xs.reduce((m,x,i)=>Math.abs(x-px)<Math.abs(R.xs[m]-px)?i:m,0),q=((cl/OP)|0)*R.rows+r;if(q<R.n)pick(q)}}
 function pick(q){SEL=q;const r=R.q[q];$('#rt').textContent='Nomor '+(q+1)+' · kunci '+KEY[q]+' · terbaca: '+(r.st==='ragu'?'ragu ('+r.why+')':r.ans||'kosong')+'. Pilih jawaban siswa:';
- $('#rl').innerHTML=LT.slice(0,OP).split('').map(l=>'<button onclick="setA('+q+',\''+l+'\')">'+l+'</button>').join('')+'<button onclick="setA('+q+',null)">Kosong</button><button onclick="$(\'#rs\').hidden=true">Tutup</button>';$('#rs').hidden=false}
+ $('#rl').innerHTML=LT.slice(0,OP).split('').map(l=>'<button onclick="setA('+q+',\''+l+'\')">'+l+'</button>').join('')+'<button class="t" onclick="setA('+q+',null)">Kosong</button><button class="t" onclick="$(\'#rs\').hidden=true">Tutup</button>';$('#rs').hidden=false}
 function setA(q,a){R.q[q].ans=a;R.q[q].st='ok';$('#rs').hidden=true;render()}
+$('#zm').onclick=()=>{const z=$('#vw').classList.toggle('zoom');$('#zm').textContent=z?'Perkecil':'Perbesar'};
 $('#nx').onclick=()=>{R=null;$('#hs').hidden=true;$('#rs').hidden=true;scrollTo(0,0);$('#f1').click()};
 </script></body></html>
