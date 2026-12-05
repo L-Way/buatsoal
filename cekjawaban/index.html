@@ -90,10 +90,11 @@ async function baca(file){
  const out=warp(sd,w,h,homog(MK.map(p=>[p[0]*S,p[1]*S]),mk));RECT=document.createElement('canvas');RECT.width=PW;RECT.height=PH;RECT.getContext('2d').putImageData(out,0,0);
  const g=gray(out.data),bb=bin(g,PW,PH,41,18),dd=dil(bb,PW,PH),ring=c=>{let t=0,n=0;for(let k=3;k<c.w-3;k++){t+=dd[(c.y0+2)*PW+c.x0+k]+dd[(c.y1-2)*PW+c.x0+k]+dd[(c.y0+k)*PW+c.x0+2]+dd[(c.y0+k)*PW+c.x1-2];n+=4}return t/n>.85},
  bx=label(dd,PW,PH,60).filter(c=>c.w>=27&&c.w<=36&&c.h>=27&&c.h<=36&&Math.abs(c.w-c.h)<=4&&c.cx>10*S&&c.cx<200*S&&c.cy>10*S&&c.cy<287*S&&ring(c));
- const n=KEY.length,cols=Math.min(5,Math.ceil(n/10)),rows=Math.ceil(n/cols);
+ const n=KEY.length;
  if(bx.length<n*OP*.5){msg('Kotak jawaban tidak terbaca. Mungkin foto buram atau jumlah soal/pilihan di kunci berbeda dari lembar. Foto ulang.',1);return}
  const xs=clus(bx.map(b=>b.cx),12),ys=clus(bx.map(b=>b.cy),12);
- if(xs.length!==cols*OP||ys.length!==rows){msg('Kotak terbaca '+xs.length+' kolom × '+ys.length+' baris, seharusnya '+cols*OP+' × '+rows+'. Cek jumlah soal/pilihan pada kunci atau foto ulang yang lebih jelas.',1);return}
+ const lc=xs.length/OP;if(!Number.isInteger(lc)||lc<1||lc>5||ys.length*lc<n){msg(Number.isInteger(lc)&&lc>=1&&lc<=5?'Lembar ini hanya memuat '+ys.length*lc+' soal, tetapi kunci Anda '+n+' soal. Periksa kunci atau pilihan per soal (4/5).':'Kotak jawaban tidak terbaca utuh ('+xs.length+' kolom × '+ys.length+' baris). Cek pilihan per soal (4/5) atau foto ulang yang lebih jelas.',1);return}
+ const cols=lc,rows=ys.length;
  const gx0=xs[0]-70,gy0=ys[0]-30,gx1=xs[xs.length-1]+40,gy1=ys[ys.length-1]+30;
  if(sharp(g,Math.round(xs[0]),Math.round(ys[0]),Math.round(xs[xs.length-1]),Math.round(ys[ys.length-1]))<SHARP){msg('Foto terlalu buram untuk dinilai dengan yakin. Foto ulang.',1);return}
  const ink=[];for(let q=0;q<n;q++){const c=(q/rows)|0,r=q%rows;ink.push(Array.from({length:OP},(_,i)=>{const cx=Math.round(xs[c*OP+i]),cy=Math.round(ys[r]);let d=0,t=0;for(let y=cy-10;y<=cy+10;y++)for(let x=cx-10;x<=cx+10;x++){t++;d+=bb[y*PW+x]}return d/t}))}
@@ -104,7 +105,7 @@ async function baca(file){
   if(t>=T2&&s<.5*t)return{ans:null,st:'ragu',why:'silang tipis',cand:[top]};
   return{ans:null,st:'ragu',why:'kosong',cand:[]}});
  R={n,cols,rows,xs,ys,q:qs,crop:[Math.max(0,gx0),Math.max(0,gy0),Math.min(PW,gx1),Math.min(PH,gy1)]};
- msg('');$('#hs').hidden=false;render();$('#hs').scrollIntoView({behavior:'smooth'})}
+ msg(cols*rows>n?'Lembar memuat '+cols*rows+' kotak soal; yang dinilai nomor 1–'+n+' sesuai kunci.':'');$('#hs').hidden=false;render();$('#hs').scrollIntoView({behavior:'smooth'})}
 const SHARP=25;
 ['f1','f2'].forEach(i=>$('#'+i).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)baca(f).catch(er=>msg('Gagal membaca: '+er.message,1))});
 /* ---- tampilan ---- */
