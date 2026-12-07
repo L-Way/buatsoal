@@ -31,6 +31,15 @@ summary.r{color:var(--rg)}summary.s{color:var(--no)}summary.b{color:var(--ok)}.g
 @media(min-width:900px){.views{grid-template-columns:1fr 1fr}}
 #rs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--pr);padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0005;z-index:9;border-radius:16px 16px 0 0}
 #rs .in{max-width:960px;margin:auto}#rt{display:block;margin-bottom:10px;font-size:15px}#rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px}#rl button{min-height:54px;font-size:19px}#rl .t{font-size:15px;grid-column:span 2}
+#kam{position:fixed;inset:0;z-index:50;background:#000;color:#fff;overflow:hidden}#kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#kf{position:absolute;border:2px solid #fff8;box-shadow:0 0 0 100vmax #0009;border-radius:4px;pointer-events:none}#kf b{position:absolute;width:22px;height:22px;border:4px solid #fff;background:#0006}
+#kf b:nth-child(1){left:6px;top:6px}#kf b:nth-child(2){right:6px;top:6px}#kf b:nth-child(3){left:6px;bottom:6px}#kf b:nth-child(4){right:6px;bottom:6px}#kf.ok{border-color:#4ade80}#kf.ok b{border-color:#4ade80}
+#kt,#kbar{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}#kt{top:env(safe-area-inset-top);background:#0008}
+#kbar{bottom:0;flex-direction:column;padding-bottom:calc(14px + env(safe-area-inset-bottom));background:#000a}
+#kam button,#kam .kb{min-width:48px;min-height:48px;border:1.5px solid #fff8;background:#0008;color:#fff;border-radius:99px;padding:8px 14px;font-size:16px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+#kam .kb input{width:20px;height:20px}#kam #ks{width:76px;height:76px;border:5px solid #fff;background:#fff3;padding:0}#kh{font-size:14.5px;text-align:center;min-height:20px}#kn{font-size:13px;color:#d4e0da}
+#kam :focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}#kfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#kfl.on{opacity:.8;transition:opacity .25s}
+@media(prefers-reduced-motion:reduce){#kfl.on{transition:none}}
 [hidden]{display:none!important}
 </style></head><body>
 <header><h1>Pembaca Lembar Jawaban</h1><p>Periksa pilihan ganda (silang X) dari foto lembar. Tidak ada data siswa yang disimpan.</p></header>
@@ -41,10 +50,12 @@ summary.r{color:var(--rg)}summary.s{color:var(--no)}summary.b{color:var(--ok)}.g
 <details class="nl"><summary>Rumus nilai</summary><div class="fg"><label>Nilai maksimal<input id="nmax" type="number" inputmode="decimal" min="1" value="100"></label><label>Poin per benar<input id="npt" type="number" inputmode="decimal" step="any" min="0" placeholder="otomatis"></label><label>Kurang per salah<input id="nkr" type="number" inputmode="decimal" step="any" min="0" value="0"></label><label>Pembulatan<select id="nbl"><option value="0">bulat</option><option value="1">1 desimal</option></select></label></div><p class="mu" style="margin:0 0 6px">Otomatis: benar ÷ jumlah soal × maksimal. Nomor kosong tidak dikurangi.</p></details>
 <button id="bk" class="pri blk">Simpan kunci</button></section>
 <section class="card"><h2><i class="n">2</i>Lembar siswa</h2>
-<label class="btn pri blk big" style="margin-top:0">Ambil foto lembar<input id="f1" type="file" accept="image/*" capture="environment" hidden></label>
+<button id="bc" class="pri blk big" style="margin-top:0" hidden>Kamera langsung</button><p id="bcn" class="mu" style="margin:6px 0 0" hidden>Foto tidak disimpan di galeri.</p>
+<label id="lf1" class="btn pri blk big" style="margin-top:0">Ambil foto lembar<input id="f1" type="file" accept="image/*" capture="environment" hidden></label>
 <label class="btn blk">Pilih dari galeri<input id="f2" type="file" accept="image/*" hidden></label>
 <div id="msg" role="status" aria-live="polite"></div>
-<ul class="tips"><li>Foto terang dan tegak lurus</li><li>Seluruh lembar masuk bingkai</li><li>Empat kotak hitam di sudut harus terlihat</li><li>Gambar diperjelas dan dipertajam otomatis</li></ul></section>
+<p class="mu" style="margin:10px 0 0">Foto dibaca di HP ini saja dan tidak disimpan maupun dikirim ke mana pun.</p>
+<ul class="tips"><li>Foto terang dan tegak lurus</li><li>Seluruh lembar masuk bingkai</li><li>Empat kotak hitam di sudut harus terlihat</li><li>Gambar diperjelas dan dipertajam otomatis</li><li>Dengan Kamera langsung, foto tidak masuk galeri</li></ul></section>
 <section id="hs" hidden>
 <div class="card"><div id="sk"></div>
 <div class="sum"><div class="sb"><b id="nb">0</b>✓ Benar</div><div class="ss"><b id="ns">0</b>✗ Salah</div><div class="sr"><b id="nr">0</b>? Ragu</div></div>
@@ -57,6 +68,9 @@ summary.r{color:var(--rg)}summary.s{color:var(--no)}summary.b{color:var(--ok)}.g
 <div class="views" id="vw"><div><div class="zw"><canvas id="cb"></canvas></div></div><div><h3>Foto diluruskan dan dipertajam</h3><div class="zw" style="margin-top:6px"><canvas id="ca"></canvas></div></div></div></div>
 </section></main>
 <div id="rs" hidden><div class="in"><b id="rt"></b><div id="rl"></div></div></div>
+<div id="kam" role="dialog" aria-modal="true" aria-label="Kamera pemindai lembar jawaban" hidden><video id="kv" playsinline muted autoplay></video><div id="kf"><b></b><b></b><b></b><b></b></div><div id="kfl"></div>
+<div id="kt"><button id="kx" aria-label="Tutup kamera">✕</button><button id="kl" aria-label="Senter" hidden>🔦</button><label class="kb"><input type="checkbox" id="ka"> Otomatis</label></div>
+<div id="kbar"><div id="kh" role="status" aria-live="polite"></div><button id="ks" aria-label="Ambil foto lembar"></button><div id="kn"></div></div></div>
 <script>
 const $=s=>document.querySelector(s),S=6,PW=210*S,PH=297*S,MK=[[7.5,7.5],[202.5,7.5],[202.5,289.5],[7.5,289.5]],LT='ABCDE';
 let KEY=[],OP=5,R=null,RECT=null,CR=null,SEL=-1;
@@ -107,8 +121,11 @@ async function baca(file){
  if(!setKey()){msg('Isi dan simpan kunci jawaban dulu.',1);return}
  msg('Membaca lembar…');await new Promise(r=>setTimeout(r,30));
  let bm;try{bm=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){msg('File gambar tidak bisa dibuka.',1);return}
+ SRC='file';await bacaBitmap(bm)}
+/* seluruh pembacaan dari bitmap; dipakai jalur file dan kamera langsung */
+async function bacaBitmap(bm){try{
  const sc=Math.min(1,2000/Math.max(bm.width,bm.height)),w=Math.round(bm.width*sc),h=Math.round(bm.height*sc),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(bm,0,0,w,h);
- const sd=x.getImageData(0,0,w,h).data,mk=findMarks(gray(sd),w,h);
+ const sd=x.getImageData(0,0,w,h).data;c.width=c.height=0;const mk=findMarks(gray(sd),w,h);
  if(!mk){msg('Empat tanda hitam di sudut lembar tidak terbaca (foto terpotong, gelap, atau miring parah). Foto ulang.',1);return}
  const out=warp(sd,w,h,homog(MK.map(p=>[p[0]*S,p[1]*S]),mk));
  const g0=gray(out.data),g=enhance(g0),bb=bin(g,PW,PH,41,18),dd=dil(bb,PW,PH),ring=c=>{let t=0,n=0;for(let k=3;k<c.w-3;k++){t+=dd[(c.y0+2)*PW+c.x0+k]+dd[(c.y1-2)*PW+c.x0+k]+dd[(c.y0+k)*PW+c.x0+2]+dd[(c.y0+k)*PW+c.x1-2];n+=4}return t/n>.85},
@@ -129,9 +146,58 @@ async function baca(file){
   if(t>=T2&&s<.5*t)return{ans:null,st:'ragu',why:'silang tipis',cand:[top]};
   return{ans:null,st:'ragu',why:'kosong',cand:[]}});
  R={n,cols,rows,xs,ys,q:qs,crop:[Math.max(0,gx0),Math.max(0,gy0),Math.min(PW,gx1),Math.min(PH,gy1)]};
- msg(cols*rows>n?'Lembar memuat '+cols*rows+' kotak soal; yang dinilai nomor 1–'+n+' sesuai kunci.':'');$('#hs').hidden=false;render();$('#hs').scrollIntoView({behavior:'smooth'})}
+ msg(cols*rows>n?'Lembar memuat '+cols*rows+' kotak soal; yang dinilai nomor 1–'+n+' sesuai kunci.':'');$('#hs').hidden=false;render();$('#hs').scrollIntoView({behavior:'smooth'});return true}finally{bm.close()}}
 const SHARP=25;var AMT=1.4;
 ['f1','f2'].forEach(i=>$('#'+i).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)baca(f).catch(er=>msg('Gagal membaca: '+er.message,1))});
+
+/* ---- kamera langsung: frame diproses di memori, tidak ada file foto yang dibuat ---- */
+let SRC='file';
+const CAM={s:null,tr:null,t:0,open:0,n:0,ok0:0,last:null,cool:0,busy:0,hold:0,from:null,pushed:0,torch:0},KC=document.createElement('canvas'),KX=KC.getContext('2d',{willReadFrequently:true});
+const CAMOK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&window.isSecureContext;
+$('#bc').hidden=$('#bcn').hidden=!CAMOK;$('#lf1').hidden=CAMOK; /* kamera langsung didukung -> tombol Ambil foto lembar disembunyikan */
+let KA='0';try{KA=localStorage.getItem('pj_cam_auto')||'0'}catch(e){}$('#ka').checked=KA==='1';
+const HINT=()=>$('#ka').checked?'Arahkan empat kotak hitam ke sudut bingkai':'Arahkan lembar ke bingkai, lalu ketuk tombol bulat';
+function kmsg(t,err){$('#kh').textContent=t||HINT();CAM.hold=err?Date.now()+4000:0}
+function klay(){const tp=$('#kt').getBoundingClientRect().bottom+8,bt=$('#kbar').getBoundingClientRect().top-8,aw=innerWidth-24,ah=Math.max(80,bt-tp),w=Math.min(aw,ah*210/297),h=w*297/210,f=$('#kf').style;f.width=w+'px';f.height=h+'px';f.left=(innerWidth-w)/2+'px';f.top=tp+(ah-h)/2+'px'}
+function kstop(){clearInterval(CAM.t);CAM.t=0;if(CAM.s)CAM.s.getTracks().forEach(t=>t.stop());CAM.s=CAM.tr=null;$('#kv').srcObject=null;KC.width=KC.height=0}
+function kerr(e){const n=e&&e.name,m={NotAllowedError:'Izin kamera ditolak. Aktifkan izin kamera untuk situs ini di pengaturan peramban, atau pakai tombol Ambil foto lembar.',SecurityError:'Izin kamera ditolak. Aktifkan izin kamera untuk situs ini di pengaturan peramban, atau pakai tombol Ambil foto lembar.',NotFoundError:'Kamera tidak ditemukan di perangkat ini. Pakai Pilih dari galeri.',NotReadableError:'Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi.'};
+ kclose();$('#lf1').hidden=false;msg(m[n]||'Kamera tidak bisa dibuka. Pakai tombol Ambil foto lembar atau Pilih dari galeri.',1)}
+async function kstart(){kstop();let s;const V={audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}};
+ try{s=await navigator.mediaDevices.getUserMedia(V)}catch(e){if(e.name==='OverconstrainedError'){try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment'}})}catch(e2){e=e2}}if(!s){kerr(e);return}}
+ if(!CAM.open){s.getTracks().forEach(t=>t.stop());return} /* lapisan sudah ditutup saat menunggu izin */
+ CAM.s=s;CAM.tr=s.getVideoTracks()[0];const v=$('#kv');v.srcObject=s;try{await v.play()}catch(e){}
+ const cp=CAM.tr.getCapabilities?CAM.tr.getCapabilities():{};$('#kl').hidden=!cp.torch;CAM.torch=0;CAM.ok0=0;CAM.last=null;CAM.t=setInterval(ktick,250)}
+async function kopen(){if(CAM.open)return;if(!setKey()){msg('Isi dan simpan kunci jawaban dulu.',1);return}
+ CAM.from=document.activeElement;CAM.open=1;$('#kam').hidden=false;document.body.style.overflow='hidden';klay();kmsg('');$('#kn').textContent='Sudah dipindai: '+CAM.n+' lembar';
+ history.pushState({kam:1},'');CAM.pushed=1;$('#ks').focus();await kstart()}
+function kclose(pop){if(!CAM.open)return;CAM.open=0;kstop();$('#kam').hidden=true;document.body.style.overflow='';$('#kf').classList.remove('ok');
+ if(CAM.pushed){CAM.pushed=0;if(!pop)history.back()}if(CAM.from&&CAM.from.focus)CAM.from.focus()}
+async function kshot(){const v=$('#kv');if(CAM.busy||!CAM.s||!v.videoWidth)return;CAM.busy=1;SRC='cam';
+ try{navigator.vibrate&&navigator.vibrate(30);const fl=$('#kfl');fl.classList.add('on');setTimeout(()=>fl.classList.remove('on'),120);
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const bm=await createImageBitmap(c);c.width=c.height=0;
+  kmsg('Membaca lembar…');msg('Membaca lembar…');await new Promise(r=>setTimeout(r,30));
+  if(await bacaBitmap(bm)){CAM.n++;kclose()}else kmsg($('#msg').textContent||'Gagal membaca lembar. Coba lagi.',1) /* gagal: tetap di kamera untuk foto ulang */
+ }catch(e){msg('Gagal membaca gambar dari kamera. Coba lagi.',1);kclose()}
+ finally{CAM.busy=0;CAM.cool=Date.now()+1500;CAM.ok0=0}}
+/* mode Otomatis: findMarks pada frame kecil, potret bila empat sudut stabil ±700 ms */
+function ktick(){const v=$('#kv');if(!CAM.open||CAM.busy||document.hidden||!v.videoWidth)return;const f=$('#kf'),au=$('#ka').checked;
+ if(!au){f.classList.remove('ok');if(!CAM.hold)$('#kh').textContent=HINT();return}
+ const sc=Math.min(1,800/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*sc),h=Math.round(v.videoHeight*sc);if(KC.width!==w)KC.width=w;if(KC.height!==h)KC.height=h;
+ KX.drawImage(v,0,0,w,h);const mk=findMarks(gray(KX.getImageData(0,0,w,h).data),w,h),now=Date.now();f.classList.toggle('ok',!!mk);
+ if(!mk){CAM.ok0=0;CAM.last=null;if(!CAM.hold)$('#kh').textContent=HINT();return}
+ if(!CAM.hold)$('#kh').textContent='Tahan sebentar…';
+ const mv=CAM.last?mk.some((p,i)=>Math.hypot(p[0]-CAM.last[i][0],p[1]-CAM.last[i][1])>.02*w):1;CAM.last=mk.map(p=>[p[0],p[1]]);
+ if(mv||!CAM.ok0)CAM.ok0=now;else if(now-CAM.ok0>=700&&now>CAM.cool)kshot()}
+$('#bc').onclick=kopen;$('#kx').onclick=()=>kclose();$('#ks').onclick=kshot;
+$('#ka').onchange=e=>{try{localStorage.setItem('pj_cam_auto',e.target.checked?'1':'0')}catch(x){}CAM.ok0=0;kmsg('')};
+$('#kl').onclick=()=>{if(CAM.tr)CAM.tr.applyConstraints({advanced:[{torch:!CAM.torch}]}).then(()=>{CAM.torch=!CAM.torch}).catch(()=>{})};
+addEventListener('popstate',()=>{if(CAM.open){CAM.pushed=0;kclose(1)}});
+addEventListener('resize',()=>{if(CAM.open)klay()});
+/* kamera mati saat tab disembunyikan (lampu kamera padam), nyala lagi saat kembali */
+document.addEventListener('visibilitychange',()=>{if(!CAM.open)return;if(document.hidden)kstop();else kstart()});
+addEventListener('pagehide',kstop);
+document.addEventListener('keydown',e=>{if(!CAM.open)return;if(e.key==='Escape'){kclose();return}
+ if(e.key==='Tab'){const f=[...$('#kam').querySelectorAll('button,input')].filter(x=>!x.closest('[hidden]')&&!x.hidden),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
 /* ---- nilai ---- */
 function nilai(b,sl,n){const mx=+$('#nmax').value||100,pt=$('#npt').value!==''?+$('#npt').value:mx/n,kr=+$('#nkr').value||0;let v=Math.min(mx,Math.max(0,b*pt-sl*kr));return $('#nbl').value==='1'?Math.round(v*10)/10:Math.round(v)}
 try{const z=JSON.parse(localStorage.getItem('pj_n')||'{}');for(const k in z)$('#'+k).value=z[k]}catch(e){}
@@ -160,5 +226,5 @@ function pick(q){SEL=q;const r=R.q[q];$('#rt').textContent='Nomor '+(q+1)+' · k
  $('#rl').innerHTML=LT.slice(0,OP).split('').map(l=>'<button onclick="setA('+q+',\''+l+'\')">'+l+'</button>').join('')+'<button class="t" onclick="setA('+q+',null)">Kosong</button><button class="t" onclick="$(\'#rs\').hidden=true">Tutup</button>';$('#rs').hidden=false}
 function setA(q,a){R.q[q].ans=a;R.q[q].st='ok';$('#rs').hidden=true;render()}
 $('#zm').onclick=()=>{const z=$('#vw').classList.toggle('zoom');$('#zm').textContent=z?'Perkecil':'Perbesar'};
-$('#nx').onclick=()=>{R=null;$('#hs').hidden=true;$('#rs').hidden=true;scrollTo(0,0);$('#f1').click()};
+$('#nx').onclick=()=>{R=null;$('#hs').hidden=true;$('#rs').hidden=true;scrollTo(0,0);if(CAMOK&&SRC==='cam')kopen();else (CAMOK?$('#f2'):$('#f1')).click()};
 </script></body></html>
