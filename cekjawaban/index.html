@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0f766e"><title>Pembaca Lembar Jawaban</title><meta property="og:type" content="website"><meta property="og:title" content="Pembaca Lembar Jawaban"><meta property="og:description" content="Foto lembar jawaban pilihan ganda, nilai langsung terhitung. Tanpa menyimpan data siswa."><meta property="og:url" content="https://buatsoal.kaone.web.id/cekjawaban/"><meta property="og:image" content="https://buatsoal.kaone.web.id/cekjawaban/thumbnail-cek-jawaban.jpg"><meta property="og:image:secure_url" content="https://buatsoal.kaone.web.id/cekjawaban/thumbnail-cek-jawaban.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Foto lembar jawaban pilihan ganda, nilai langsung terhitung. Tanpa menyimpan data siswa.">
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0f766e"><title>Pemeriksa Lembar Jawaban</title><meta property="og:type" content="website"><meta property="og:title" content="Pemeriksa Lembar Jawaban"><meta property="og:description" content="Foto lembar jawaban pilihan ganda, nilai langsung terhitung. Tanpa menyimpan data siswa."><meta property="og:url" content="https://buatsoal.kaone.web.id/cekjawaban/"><meta property="og:image" content="https://buatsoal.kaone.web.id/cekjawaban/thumbnail-cek-jawaban.jpg"><meta property="og:image:secure_url" content="https://buatsoal.kaone.web.id/cekjawaban/thumbnail-cek-jawaban.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Foto lembar jawaban pilihan ganda, nilai langsung terhitung. Tanpa menyimpan data siswa.">
 <style>
 :root{--bg:#f1f5f3;--card:#fff;--tx:#17231d;--mu:#5a6a61;--bd:#d3ddd7;--pr:#0f766e;--prt:#fff;--ok:#15803d;--okb:#dcfce7;--no:#b91c1c;--nob:#fee2e2;--rg:#b45309;--rgb:#fef3c7;--in:#f7faf8}
 @media(prefers-color-scheme:dark){:root{--bg:#0f1613;--card:#18221d;--tx:#e8f0ec;--mu:#9bb0a5;--bd:#2c3b33;--pr:#2dd4bf;--prt:#04201c;--ok:#4ade80;--okb:#14351f;--no:#f87171;--nob:#3b1818;--rg:#fbbf24;--rgb:#3a2d0c;--in:#101914}}
@@ -31,19 +31,32 @@ summary.r{color:var(--rg)}summary.s{color:var(--no)}summary.b{color:var(--ok)}.g
 @media(min-width:900px){.views{grid-template-columns:1fr 1fr}}
 #rs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:3px solid var(--pr);padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0005;z-index:9;border-radius:16px 16px 0 0}
 #rs .in{max-width:960px;margin:auto}#rt{display:block;margin-bottom:10px;font-size:15px}#rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(56px,1fr));gap:8px}#rl button{min-height:54px;font-size:19px}#rl .t{font-size:15px;grid-column:span 2}
+
+[hidden]{display:none!important}
+
+input[type=text]{width:100%;border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px;background:var(--in);color:var(--tx);font:inherit;font-size:16px}.kr input[type=number]{width:90px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}#ed{margin-top:12px}#ec{width:100%;display:block;border-radius:10px;touch-action:none;background:#000;cursor:grab}#oc{width:100%;display:block;background:#fff}.zoom #oc{width:200%}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--bd);text-align:left}td.n,th.n{text-align:right}
+.tabs{max-width:960px;margin:6px auto 0;padding:0 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}.tabs button{font-size:15px}.intro{max-width:960px;margin:0 auto;padding:8px 16px 0;color:var(--mu);font-size:14px}
+/* kamera langsung */
 #kam{position:fixed;inset:0;z-index:50;background:#000;color:#fff;overflow:hidden}#kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #kf{position:absolute;border:2px solid #fff8;box-shadow:0 0 0 100vmax #0009;border-radius:4px;pointer-events:none}#kf b{position:absolute;width:22px;height:22px;border:4px solid #fff;background:#0006}
 #kf b:nth-child(1){left:6px;top:6px}#kf b:nth-child(2){right:6px;top:6px}#kf b:nth-child(3){left:6px;bottom:6px}#kf b:nth-child(4){right:6px;bottom:6px}#kf.ok{border-color:#4ade80}#kf.ok b{border-color:#4ade80}
 #kt,#kbar{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px}#kt{top:env(safe-area-inset-top);background:#0008}
 #kbar{bottom:0;flex-direction:column;padding-bottom:calc(14px + env(safe-area-inset-bottom));background:#000a}
 #kam button,#kam .kb{min-width:48px;min-height:48px;border:1.5px solid #fff8;background:#0008;color:#fff;border-radius:99px;padding:8px 14px;font-size:16px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-#kam .kb input{width:20px;height:20px}#kam #ks{width:76px;height:76px;border:5px solid #fff;background:#fff3;padding:0}#kh{font-size:14.5px;text-align:center;min-height:20px}#kn{font-size:13px;color:#d4e0da}
+#kam .kb input{width:20px;height:20px}#kam #ks{width:76px;height:76px;border:5px solid #fff;background:#fff3;padding:0}#kh{font-size:15px;font-weight:600;text-align:center;min-height:22px}#kn{font-size:13px;color:#d4e0da}
 #kam :focus-visible{outline:3px solid #2dd4bf;outline-offset:2px}#kfl{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}#kfl.on{opacity:.8;transition:opacity .25s}
-@media(prefers-reduced-motion:reduce){#kfl.on{transition:none}}
-[hidden]{display:none!important}
+/* cincin: mengisi saat "tahan kamera", berputar saat memproses */
+#kr{position:absolute;width:132px;height:132px;margin:-66px 0 0 -66px;pointer-events:none;opacity:0;transform:rotate(-90deg)}#kr circle{fill:none;stroke-width:8}#kr .bg{stroke:#fff4}
+#kr .fg{stroke:#4ade80;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}#kr.hold{opacity:1}#kr.hold .fg{animation:kh .9s linear forwards}
+#kr.proc{opacity:1;animation:ksp .9s linear infinite}#kr.proc .fg{stroke-dashoffset:70}
+@keyframes kh{to{stroke-dashoffset:0}}@keyframes ksp{to{transform:rotate(270deg)}}
+@media(prefers-reduced-motion:reduce){#kfl.on{transition:none}#kr.proc{animation:none}#kr.hold .fg{animation-duration:.01s}}
 </style></head><body>
-<header><h1>Pembaca Lembar Jawaban</h1><p>Periksa pilihan ganda (silang X) dari foto lembar. Tidak ada data siswa yang disimpan.</p></header>
-<main>
+<header><h1>Pemeriksa Lembar Jawaban</h1><p>Periksa pilihan ganda dari foto lembar. Foto dibaca di perangkat ini saja dan tidak disimpan atau dikirim.</p></header>
+<nav class="tabs" role="tablist" aria-label="Jenis lembar"><button id="tA" role="tab" aria-controls="appA">Lembar kotak sudut</button><button id="tL" role="tab" aria-controls="appL">LJUS (tanpa kotak sudut)</button></nav>
+<div id="appA"><p class="intro">Lembar A4 dengan empat kotak hitam di sudut, pilihan A–E, silang X.</p><main>
 <section class="card"><h2><i class="n">1</i>Kunci jawaban</h2>
 <textarea id="kunci" rows="3" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Ketik atau tempel kunci, contoh: ABCDABCD… atau 1-A, 2-C, 3-B …"></textarea>
 <div class="kr"><span id="ki" class="mu"></span><label>Pilihan per soal <select id="opsi"><option>4</option><option selected>5</option></select></label></div>
@@ -67,12 +80,95 @@ summary.r{color:var(--rg)}summary.s{color:var(--no)}summary.b{color:var(--ok)}.g
 <p class="mu leg">Hijau = benar · merah = salah (garis putus hijau = kunci) · kuning = ragu. Ketuk baris untuk mengubah jawaban.</p>
 <div class="views" id="vw"><div><div class="zw"><canvas id="cb"></canvas></div></div><div><h3>Foto diluruskan dan dipertajam</h3><div class="zw" style="margin-top:6px"><canvas id="ca"></canvas></div></div></div></div>
 </section></main>
-<div id="rs" hidden><div class="in"><b id="rt"></b><div id="rl"></div></div></div>
-<div id="kam" role="dialog" aria-modal="true" aria-label="Kamera pemindai lembar jawaban" hidden><video id="kv" playsinline muted autoplay></video><div id="kf"><b></b><b></b><b></b><b></b></div><div id="kfl"></div>
-<div id="kt"><button id="kx" aria-label="Tutup kamera">✕</button><button id="kl" aria-label="Senter" hidden>🔦</button><label class="kb"><input type="checkbox" id="ka"> Otomatis</label></div>
+<div id="rs" hidden><div class="in"><b id="rt"></b><div id="rl"></div></div></div></div>
+<div id="appL" hidden><p class="intro">Lembar Jawaban Ujian Sekolah (LJUS) 50 soal, pilihan A–D, bulatan dihitamkan.</p><main>
+<section class="card"><h2><i class="n">1</i>Kunci jawaban</h2>
+<textarea id="kunci" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Kunci jawaban" placeholder="Ketik atau tempel kunci, contoh: ABCDABCD… atau 1-A, 2-C, 3-B …"></textarea>
+<div class="kr"><span id="ki" class="mu" role="status">Belum ada kunci</span><label>Nilai maksimal<input id="nmax" type="number" inputmode="decimal" min="1" value="100"></label></div>
+<button id="bk" class="pri blk">Simpan kunci</button></section>
+<section class="card" id="c2"><h2><i class="n">2</i>Lembar siswa</h2>
+<button id="bc" class="pri blk big" style="margin-top:0" hidden>Kamera langsung</button><p id="bcn" class="mu" style="margin:6px 0 0" hidden>Foto tidak disimpan di galeri.</p>
+<div class="row2" id="ph" style="margin-top:10px"><label id="lf1" class="btn pri big" style="margin:0">Ambil foto<input id="f1" type="file" accept="image/*" capture="environment" hidden></label><label class="btn big" style="margin:0">Dari galeri<input id="f2" type="file" accept="image/*" hidden></label></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div id="ed" hidden><p class="mu" style="margin:0 0 8px"><b>Luruskan lembar:</b> seret keempat titik ke sudut kertas lembar — 1 kiri atas, 2 kanan atas, 3 kanan bawah, 4 kiri bawah. Seluruh kertas harus masuk foto.</p>
+<canvas id="ec" aria-label="Foto lembar dengan empat titik sudut"></canvas>
+<div class="row2" style="margin-top:10px"><button id="rot">⟳ Putar foto</button><button id="go" class="pri">Baca lembar</button></div></div>
+<ul class="mu" style="margin:12px 0 0;padding-left:20px;font-size:13.5px"><li>Foto terang, tegak lurus, tanpa bayangan</li><li>Sudut kertas tidak perlu pas; penyelarasan bulatan dilakukan otomatis</li><li>Jawaban yang meragukan ditandai kuning untuk Anda tentukan</li></ul></section>
+<section id="hs" hidden>
+<div class="card"><label class="mu" for="nama">Nama siswa (opsional, untuk rekap)</label><input id="nama" type="text" autocomplete="off" style="margin:4px 0 6px"><div id="sk"></div>
+<div class="sum"><div class="sb"><b id="nb">0</b>✓ Benar</div><div class="ss"><b id="ns">0</b>✗ Salah</div><div class="sr"><b id="nr">0</b>? Ragu</div></div>
+<details class="g" open><summary class="r"><span>? Ragu — ketuk untuk memilih</span><em id="cr">0</em></summary><div class="chips" id="lr"></div></details>
+<details class="g" open><summary class="s"><span>✗ Salah — siswa → kunci</span><em id="cs">0</em></summary><div class="chips" id="ls"></div></details>
+<details class="g"><summary class="b"><span>✓ Benar</span><em id="cb2">0</em></summary><div class="chips" id="lb"></div></details>
+<div class="row2"><button id="sv" class="big">Simpan ke rekap</button><button id="nx" class="pri big">Lembar berikutnya</button></div></div>
+<div class="card"><div class="vh"><h3>Hasil pembacaan</h3><button id="zm" class="sm">Perbesar</button></div><p class="mu" style="margin:0 0 8px">Hijau = benar · merah = salah (kotak putus hijau = kunci) · kuning = ragu. Ketuk baris untuk mengubah.</p><div class="zw" id="zw"><canvas id="oc"></canvas></div></div>
+</section>
+<section class="card" id="rk" hidden><div class="vh"><h2 style="margin:0">Rekap sesi ini</h2><span><button id="cp" class="sm">Salin</button> <button id="dl" class="sm">Unduh CSV</button></span></div><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Nama</th><th class="n">Benar</th><th class="n">Salah</th><th class="n">Nilai</th><th></th></tr></thead><tbody id="rb"></tbody></table></div><p class="mu" style="margin:8px 0 0">Rekap hanya di memori dan hilang bila halaman ditutup. Salin atau unduh dulu.</p></section>
+</main>
+<div id="rs" hidden role="dialog" aria-label="Pilih jawaban"><div class="in"><b id="rt"></b><div id="rl"></div></div></div></div>
+<div id="kam" role="dialog" aria-modal="true" aria-label="Kamera pemindai lembar jawaban" hidden><video id="kv" playsinline muted autoplay></video><div id="kf"><b></b><b></b><b></b><b></b></div>
+<svg id="kr" viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" pathLength="100"/></svg><div id="kfl"></div>
+<div id="kt"><button id="kx" aria-label="Tutup kamera">✕</button><button id="kl" aria-label="Senter" hidden>🔦</button><label class="kb"><input type="checkbox" id="ka" checked> Otomatis</label></div>
 <div id="kbar"><div id="kh" role="status" aria-live="polite"></div><button id="ks" aria-label="Ambil foto lembar"></button><div id="kn"></div></div></div>
 <script>
-const $=s=>document.querySelector(s),S=6,PW=210*S,PH=297*S,MK=[[7.5,7.5],[202.5,7.5],[202.5,289.5],[7.5,289.5]],LT='ABCDE';
+/* ===== Modul kamera langsung (dipakai kedua jenis lembar) =====
+   Frame hanya diproses di memori; tidak ada file foto yang dibuat. Alur: bingkai pas -> "Tahan kamera" + cincin mengisi -> memproses (cincin berputar). */
+const Cam=(()=>{
+const Q=s=>document.querySelector(s),ok=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&window.isSecureContext,HOLD=900;
+const C={s:null,tr:null,t:0,open:0,n:0,o:null,ok0:0,last:null,cool:0,busy:0,hold:0,from:null,pushed:0,torch:0},KC=document.createElement('canvas'),KX=KC.getContext('2d',{willReadFrequently:true});
+try{Q('#ka').checked=localStorage.getItem('pj_cam_auto')!=='0'}catch(e){}
+const gray=d=>{const n=d.length>>2,g=new Uint8Array(n);for(let i=0,j=0;i<n;i++,j+=4)g[i]=(d[j]*77+d[j+1]*150+d[j+2]*29)>>8;return g};
+const base=()=>Q('#ka').checked?C.o.hint:'Arahkan lembar ke bingkai, lalu ketuk tombol bulat';
+function say(t,err){Q('#kh').textContent=t||base();C.hold=err?Date.now()+4000:0}
+function ring(c){const r=Q('#kr');if(r.className===c)return;r.className='';if(c){void r.getBoundingClientRect();r.className=c}}
+function lay(){const tp=Q('#kt').getBoundingClientRect().bottom+8,bt=Q('#kbar').getBoundingClientRect().top-8,aw=innerWidth-24,ah=Math.max(80,bt-tp),w=Math.min(aw,ah*C.o.aspect),h=w/C.o.aspect,f=Q('#kf').style;f.width=w+'px';f.height=h+'px';f.left=(innerWidth-w)/2+'px';f.top=tp+(ah-h)/2+'px';const r=Q('#kr').style;r.left=(innerWidth/2)+'px';r.top=(tp+ah/2)+'px'}
+/* posisi bingkai pemandu dalam piksel video (video memakai object-fit:cover) */
+function frame(vw,vh){const b=Q('#kv').getBoundingClientRect(),f=Q('#kf').getBoundingClientRect(),s=Math.max(b.width/vw,b.height/vh),ox=(b.width-vw*s)/2,oy=(b.height-vh*s)/2;return[(f.left-b.left-ox)/s,(f.top-b.top-oy)/s,f.width/s,f.height/s]}
+function stop(){clearInterval(C.t);C.t=0;if(C.s)C.s.getTracks().forEach(t=>t.stop());C.s=C.tr=null;Q('#kv').srcObject=null;KC.width=KC.height=0}
+function err(e){const n=e&&e.name,den='Izin kamera ditolak. Aktifkan izin kamera untuk situs ini di pengaturan peramban, atau pakai tombol Ambil foto lembar.',m={NotAllowedError:den,SecurityError:den,NotFoundError:'Kamera tidak ditemukan di perangkat ini. Pakai Pilih dari galeri.',NotReadableError:'Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi.'},o=C.o;close();if(o&&o.onError)o.onError(m[n]||'Kamera tidak bisa dibuka. Pakai Ambil foto lembar atau Pilih dari galeri.')}
+async function start(){stop();let s;
+ try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}})}
+ catch(e){if(e.name==='OverconstrainedError'){try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment'}})}catch(e2){e=e2}}if(!s){err(e);return}}
+ if(!C.open){s.getTracks().forEach(t=>t.stop());return} /* lapisan sudah ditutup saat menunggu izin */
+ C.s=s;C.tr=s.getVideoTracks()[0];const v=Q('#kv');v.srcObject=s;try{await v.play()}catch(e){}
+ const cp=C.tr.getCapabilities?C.tr.getCapabilities():{};Q('#kl').hidden=!cp.torch;C.torch=0;C.ok0=0;C.last=null;C.t=setInterval(tick,200)}
+async function open(o){if(C.open||!ok)return;C.o=o;C.from=document.activeElement;C.open=1;Q('#kam').hidden=false;document.body.style.overflow='hidden';lay();ring('');say('');Q('#kn').textContent='Sudah dipindai: '+C.n+' lembar';
+ history.pushState({kam:1},'');C.pushed=1;Q('#ks').focus();await start()}
+function close(pop){if(!C.open)return;C.open=0;stop();ring('');Q('#kam').hidden=true;document.body.style.overflow='';Q('#kf').classList.remove('ok');
+ if(C.pushed){C.pushed=0;if(!pop)history.back()}if(C.from&&C.from.focus)C.from.focus()}
+async function shot(){const v=Q('#kv'),o=C.o;if(C.busy||!C.s||!v.videoWidth)return;C.busy=1;ring('proc');
+ try{navigator.vibrate&&navigator.vibrate(30);const fl=Q('#kfl');fl.classList.add('on');setTimeout(()=>fl.classList.remove('on'),120);
+  const vw=v.videoWidth,vh=v.videoHeight,fr=frame(vw,vh),c=document.createElement('canvas');c.width=vw;c.height=vh;c.getContext('2d').drawImage(v,0,0);const bm=await createImageBitmap(c);c.width=c.height=0;
+  say('Memproses lembar…');await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,40)));
+  const r=await o.read(bm,fr);bm.close();
+  if(r===true){C.n++;close()}else say(r||'Gagal membaca lembar. Coba lagi.',1)}
+ catch(e){close();if(o.onError)o.onError('Gagal membaca gambar dari kamera. Coba lagi.')}
+ finally{C.busy=0;C.cool=Date.now()+1500;C.ok0=0;C.last=null;ring('')}}
+/* mode Otomatis: bila posisi pas dan stabil, minta pengguna menahan kamera, lalu potret */
+function tick(){const v=Q('#kv'),o=C.o;if(!C.open||C.busy||document.hidden||!v.videoWidth)return;const f=Q('#kf');
+ if(!Q('#ka').checked){f.classList.remove('ok');ring('');if(!C.hold)Q('#kh').textContent=base();return}
+ const sc=Math.min(1,(o.size||800)/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*sc),h=Math.round(v.videoHeight*sc);if(KC.width!==w)KC.width=w;if(KC.height!==h)KC.height=h;
+ KX.drawImage(v,0,0,w,h);const fr=frame(v.videoWidth,v.videoHeight).map((x,i)=>x/(i%2?v.videoHeight:v.videoWidth)),pts=o.detect(gray(KX.getImageData(0,0,w,h).data),w,h,fr),now=Date.now();
+ f.classList.toggle('ok',!!pts);
+ if(!pts){C.ok0=0;C.last=null;ring('');if(!C.hold)Q('#kh').textContent=base();return}
+ const mv=C.last?pts.some((p,i)=>Math.hypot(p[0]-C.last[i][0],p[1]-C.last[i][1])>.02):1;C.last=pts;
+ if(mv||!C.ok0){C.ok0=now;ring('hold')}else{ring('hold');if(now-C.ok0>=HOLD&&now>C.cool)shot()}
+ if(!C.hold)Q('#kh').textContent='Posisi pas. Tahan kamera, jangan bergerak…'}
+Q('#kx').onclick=()=>close();Q('#ks').onclick=shot;
+Q('#ka').onchange=e=>{try{localStorage.setItem('pj_cam_auto',e.target.checked?'1':'0')}catch(x){}C.ok0=0;ring('');say('')};
+Q('#kl').onclick=()=>{if(C.tr)C.tr.applyConstraints({advanced:[{torch:!C.torch}]}).then(()=>{C.torch=!C.torch}).catch(()=>{})};
+addEventListener('popstate',()=>{if(C.open){C.pushed=0;close(1)}});addEventListener('resize',()=>{if(C.open)lay()});
+/* kamera mati saat tab disembunyikan (lampu kamera padam), nyala lagi saat kembali */
+document.addEventListener('visibilitychange',()=>{if(!C.open)return;if(document.hidden)stop();else start()});addEventListener('pagehide',stop);
+document.addEventListener('keydown',e=>{if(!C.open)return;if(e.key==='Escape'){close();return}
+ if(e.key==='Tab'){const f=[...Q('#kam').querySelectorAll('button,input')].filter(x=>!x.closest('[hidden]')&&!x.hidden),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+return{ok,open}})();
+
+</script>
+<script>
+(function(){
+
+const root=document.getElementById('appA'),$=s=>root.querySelector(s),S=6,PW=210*S,PH=297*S,MK=[[7.5,7.5],[202.5,7.5],[202.5,289.5],[7.5,289.5]],LT='ABCDE';
 let KEY=[],OP=5,R=null,RECT=null,CR=null,SEL=-1;
 const msg=(t,e)=>{const m=$('#msg');m.textContent=t;m.className=e?'e':t?'w':''};
 /* ---- kunci ---- */
@@ -150,54 +246,14 @@ async function bacaBitmap(bm){try{
 const SHARP=25;var AMT=1.4;
 ['f1','f2'].forEach(i=>$('#'+i).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)baca(f).catch(er=>msg('Gagal membaca: '+er.message,1))});
 
-/* ---- kamera langsung: frame diproses di memori, tidak ada file foto yang dibuat ---- */
-let SRC='file';
-const CAM={s:null,tr:null,t:0,open:0,n:0,ok0:0,last:null,cool:0,busy:0,hold:0,from:null,pushed:0,torch:0},KC=document.createElement('canvas'),KX=KC.getContext('2d',{willReadFrequently:true});
-const CAMOK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)&&window.isSecureContext;
-$('#bc').hidden=$('#bcn').hidden=!CAMOK;$('#lf1').hidden=CAMOK; /* kamera langsung didukung -> tombol Ambil foto lembar disembunyikan */
-let KA='0';try{KA=localStorage.getItem('pj_cam_auto')||'0'}catch(e){}$('#ka').checked=KA==='1';
-const HINT=()=>$('#ka').checked?'Arahkan empat kotak hitam ke sudut bingkai':'Arahkan lembar ke bingkai, lalu ketuk tombol bulat';
-function kmsg(t,err){$('#kh').textContent=t||HINT();CAM.hold=err?Date.now()+4000:0}
-function klay(){const tp=$('#kt').getBoundingClientRect().bottom+8,bt=$('#kbar').getBoundingClientRect().top-8,aw=innerWidth-24,ah=Math.max(80,bt-tp),w=Math.min(aw,ah*210/297),h=w*297/210,f=$('#kf').style;f.width=w+'px';f.height=h+'px';f.left=(innerWidth-w)/2+'px';f.top=tp+(ah-h)/2+'px'}
-function kstop(){clearInterval(CAM.t);CAM.t=0;if(CAM.s)CAM.s.getTracks().forEach(t=>t.stop());CAM.s=CAM.tr=null;$('#kv').srcObject=null;KC.width=KC.height=0}
-function kerr(e){const n=e&&e.name,m={NotAllowedError:'Izin kamera ditolak. Aktifkan izin kamera untuk situs ini di pengaturan peramban, atau pakai tombol Ambil foto lembar.',SecurityError:'Izin kamera ditolak. Aktifkan izin kamera untuk situs ini di pengaturan peramban, atau pakai tombol Ambil foto lembar.',NotFoundError:'Kamera tidak ditemukan di perangkat ini. Pakai Pilih dari galeri.',NotReadableError:'Kamera sedang dipakai aplikasi lain. Tutup aplikasi itu lalu coba lagi.'};
- kclose();$('#lf1').hidden=false;msg(m[n]||'Kamera tidak bisa dibuka. Pakai tombol Ambil foto lembar atau Pilih dari galeri.',1)}
-async function kstart(){kstop();let s;const V={audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}};
- try{s=await navigator.mediaDevices.getUserMedia(V)}catch(e){if(e.name==='OverconstrainedError'){try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:'environment'}})}catch(e2){e=e2}}if(!s){kerr(e);return}}
- if(!CAM.open){s.getTracks().forEach(t=>t.stop());return} /* lapisan sudah ditutup saat menunggu izin */
- CAM.s=s;CAM.tr=s.getVideoTracks()[0];const v=$('#kv');v.srcObject=s;try{await v.play()}catch(e){}
- const cp=CAM.tr.getCapabilities?CAM.tr.getCapabilities():{};$('#kl').hidden=!cp.torch;CAM.torch=0;CAM.ok0=0;CAM.last=null;CAM.t=setInterval(ktick,250)}
-async function kopen(){if(CAM.open)return;if(!setKey()){msg('Isi dan simpan kunci jawaban dulu.',1);return}
- CAM.from=document.activeElement;CAM.open=1;$('#kam').hidden=false;document.body.style.overflow='hidden';klay();kmsg('');$('#kn').textContent='Sudah dipindai: '+CAM.n+' lembar';
- history.pushState({kam:1},'');CAM.pushed=1;$('#ks').focus();await kstart()}
-function kclose(pop){if(!CAM.open)return;CAM.open=0;kstop();$('#kam').hidden=true;document.body.style.overflow='';$('#kf').classList.remove('ok');
- if(CAM.pushed){CAM.pushed=0;if(!pop)history.back()}if(CAM.from&&CAM.from.focus)CAM.from.focus()}
-async function kshot(){const v=$('#kv');if(CAM.busy||!CAM.s||!v.videoWidth)return;CAM.busy=1;SRC='cam';
- try{navigator.vibrate&&navigator.vibrate(30);const fl=$('#kfl');fl.classList.add('on');setTimeout(()=>fl.classList.remove('on'),120);
-  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);const bm=await createImageBitmap(c);c.width=c.height=0;
-  kmsg('Membaca lembar…');msg('Membaca lembar…');await new Promise(r=>setTimeout(r,30));
-  if(await bacaBitmap(bm)){CAM.n++;kclose()}else kmsg($('#msg').textContent||'Gagal membaca lembar. Coba lagi.',1) /* gagal: tetap di kamera untuk foto ulang */
- }catch(e){msg('Gagal membaca gambar dari kamera. Coba lagi.',1);kclose()}
- finally{CAM.busy=0;CAM.cool=Date.now()+1500;CAM.ok0=0}}
-/* mode Otomatis: findMarks pada frame kecil, potret bila empat sudut stabil ±700 ms */
-function ktick(){const v=$('#kv');if(!CAM.open||CAM.busy||document.hidden||!v.videoWidth)return;const f=$('#kf'),au=$('#ka').checked;
- if(!au){f.classList.remove('ok');if(!CAM.hold)$('#kh').textContent=HINT();return}
- const sc=Math.min(1,800/Math.max(v.videoWidth,v.videoHeight)),w=Math.round(v.videoWidth*sc),h=Math.round(v.videoHeight*sc);if(KC.width!==w)KC.width=w;if(KC.height!==h)KC.height=h;
- KX.drawImage(v,0,0,w,h);const mk=findMarks(gray(KX.getImageData(0,0,w,h).data),w,h),now=Date.now();f.classList.toggle('ok',!!mk);
- if(!mk){CAM.ok0=0;CAM.last=null;if(!CAM.hold)$('#kh').textContent=HINT();return}
- if(!CAM.hold)$('#kh').textContent='Tahan sebentar…';
- const mv=CAM.last?mk.some((p,i)=>Math.hypot(p[0]-CAM.last[i][0],p[1]-CAM.last[i][1])>.02*w):1;CAM.last=mk.map(p=>[p[0],p[1]]);
- if(mv||!CAM.ok0)CAM.ok0=now;else if(now-CAM.ok0>=700&&now>CAM.cool)kshot()}
-$('#bc').onclick=kopen;$('#kx').onclick=()=>kclose();$('#ks').onclick=kshot;
-$('#ka').onchange=e=>{try{localStorage.setItem('pj_cam_auto',e.target.checked?'1':'0')}catch(x){}CAM.ok0=0;kmsg('')};
-$('#kl').onclick=()=>{if(CAM.tr)CAM.tr.applyConstraints({advanced:[{torch:!CAM.torch}]}).then(()=>{CAM.torch=!CAM.torch}).catch(()=>{})};
-addEventListener('popstate',()=>{if(CAM.open){CAM.pushed=0;kclose(1)}});
-addEventListener('resize',()=>{if(CAM.open)klay()});
-/* kamera mati saat tab disembunyikan (lampu kamera padam), nyala lagi saat kembali */
-document.addEventListener('visibilitychange',()=>{if(!CAM.open)return;if(document.hidden)kstop();else kstart()});
-addEventListener('pagehide',kstop);
-document.addEventListener('keydown',e=>{if(!CAM.open)return;if(e.key==='Escape'){kclose();return}
- if(e.key==='Tab'){const f=[...$('#kam').querySelectorAll('button,input')].filter(x=>!x.closest('[hidden]')&&!x.hidden),i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
+/* ---- kamera langsung (modul Cam) ---- */
+let SRC='file';const CAMOK=Cam.ok;$('#bc').hidden=$('#bcn').hidden=!CAMOK;$('#lf1').hidden=CAMOK; /* kamera langsung didukung -> tombol Ambil foto lembar disembunyikan */
+function camA(){if(!setKey()){msg('Isi dan simpan kunci jawaban dulu.',1);return}
+ Cam.open({aspect:210/297,size:800,hint:'Arahkan empat kotak hitam ke sudut bingkai',
+  detect:(g,w,h)=>{const mk=findMarks(g,w,h);return mk&&mk.map(p=>[p[0]/w,p[1]/h])},
+  read:async bm=>{SRC='cam';return await bacaBitmap(bm)?true:($('#msg').textContent||'Gagal membaca lembar.')},
+  onError:t=>{$('#lf1').hidden=false;msg(t,1)}})}
+$('#bc').onclick=camA;
 /* ---- nilai ---- */
 function nilai(b,sl,n){const mx=+$('#nmax').value||100,pt=$('#npt').value!==''?+$('#npt').value:mx/n,kr=+$('#nkr').value||0;let v=Math.min(mx,Math.max(0,b*pt-sl*kr));return $('#nbl').value==='1'?Math.round(v*10)/10:Math.round(v)}
 try{const z=JSON.parse(localStorage.getItem('pj_n')||'{}');for(const k in z)$('#'+k).value=z[k]}catch(e){}
@@ -208,7 +264,7 @@ function render(){const L={b:[],s:[],r:[]};for(let q=0;q<R.n;q++)L[st(q)].push(q
  $('#cr').textContent=L.r.length;$('#cs').textContent=L.s.length;$('#cb2').textContent=L.b.length;$('#nb').textContent=L.b.length;$('#ns').textContent=L.s.length;$('#nr').textContent=L.r.length;
  const sw=L.s.filter(q=>R.q[q].ans).length,fin=!L.r.length,nl=nilai(L.b.length,sw,R.n),lo=nilai(L.b.length,sw+L.r.length,R.n),hi=nilai(L.b.length+L.r.length,sw,R.n),mx=+$('#nmax').value||100;
  $('#sk').innerHTML='<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="mu">'+(fin?'Nilai akhir':'Nilai sementara')+'</span><b style="font-size:44px;line-height:1">'+nl+'</b><span>/ '+mx+'</span>'+(fin?'<span class="tag sb">Final</span>':'<span class="tag sr">Selesaikan '+L.r.length+' nomor ragu</span>')+'</div><div class="mu">'+L.b.length+' dari '+R.n+' soal benar'+(fin?'':' · kisaran nilai '+lo+'–'+hi+' setelah semua ragu selesai')+'</div>';
- const chip=(q,c,t)=>'<button class="chip '+c+'" onclick="pick('+q+')">'+(q+1)+(t?' · '+t:'')+'</button>',ans=q=>R.q[q].ans||'kosong';
+ const chip=(q,c,t)=>'<button class="chip '+c+'" onclick="RA.pick('+q+')">'+(q+1)+(t?' · '+t:'')+'</button>',ans=q=>R.q[q].ans||'kosong';
  $('#lr').innerHTML=L.r.map(q=>chip(q,'r',R.q[q].why+(R.q[q].cand.length?' ('+R.q[q].cand.join('/')+'?)':''))).join('')||'<span class="mu">Tidak ada.</span>';
  $('#ls').innerHTML=L.s.map(q=>chip(q,'s',ans(q)+'→'+KEY[q])).join('')||'<span class="mu">Tidak ada.</span>';
  $('#lb').innerHTML=L.b.map(q=>chip(q,'b',ans(q))).join('')||'<span class="mu">Tidak ada.</span>';draw()}
@@ -223,8 +279,131 @@ function draw(){const[x0,y0,x1,y1]=R.crop,w=x1-x0,h=y1-y0;for(const id of['ca','
  $('#cb').onclick=e=>{const c=$('#cb'),b=c.getBoundingClientRect(),px=(e.clientX-b.left)*c.width/b.width+x0,py=(e.clientY-b.top)*c.height/b.height+y0;
   const r=R.ys.reduce((m,y,i)=>Math.abs(y-py)<Math.abs(R.ys[m]-py)?i:m,0),cl=R.xs.reduce((m,x,i)=>Math.abs(x-px)<Math.abs(R.xs[m]-px)?i:m,0),q=((cl/OP)|0)*R.rows+r;if(q<R.n)pick(q)}}
 function pick(q){SEL=q;const r=R.q[q];$('#rt').textContent='Nomor '+(q+1)+' · kunci '+KEY[q]+' · terbaca: '+(r.st==='ragu'?'ragu ('+r.why+')':r.ans||'kosong')+'. Pilih jawaban siswa:';
- $('#rl').innerHTML=LT.slice(0,OP).split('').map(l=>'<button onclick="setA('+q+',\''+l+'\')">'+l+'</button>').join('')+'<button class="t" onclick="setA('+q+',null)">Kosong</button><button class="t" onclick="$(\'#rs\').hidden=true">Tutup</button>';$('#rs').hidden=false}
+ $('#rl').innerHTML=LT.slice(0,OP).split('').map(l=>'<button onclick="RA.setA('+q+',\''+l+'\')">'+l+'</button>').join('')+'<button class="t" onclick="RA.setA('+q+',null)">Kosong</button><button class="t" onclick="RA.cl()">Tutup</button>';$('#rs').hidden=false}
 function setA(q,a){R.q[q].ans=a;R.q[q].st='ok';$('#rs').hidden=true;render()}
 $('#zm').onclick=()=>{const z=$('#vw').classList.toggle('zoom');$('#zm').textContent=z?'Perkecil':'Perbesar'};
-$('#nx').onclick=()=>{R=null;$('#hs').hidden=true;$('#rs').hidden=true;scrollTo(0,0);if(CAMOK&&SRC==='cam')kopen();else (CAMOK?$('#f2'):$('#f1')).click()};
+$('#nx').onclick=()=>{R=null;$('#hs').hidden=true;$('#rs').hidden=true;scrollTo(0,0);if(CAMOK&&SRC==='cam')camA();else (CAMOK?$('#f2'):$('#f1')).click()};
+
+window.RA={pick,setA,cl:()=>{$('#rs').hidden=true}};
+})();
+</script>
+<script>
+(function(){
+
+const root=document.getElementById('appL'),$=s=>root.querySelector(s),LT='ABCD',W=1000,H=1540,RR=9.4;
+/* tata letak LJUS (koordinat lembar yang sudah diluruskan 1000×1540): 5 kolom × 10 baris, 4 pilihan */
+const GX=[[133,159,183,207],[305,329,355,379],[485,509,533,557],[653,679,702,728],[831,857,881,907]],GY=[1055,1081,1106,1129,1153,1198,1222,1247,1272,1297];
+let KEY=[],SRC=document.createElement('canvas'),PT=[],R=null,REK=[],WG,POS,SEL=0,drag=-1,SRCL='file';
+const msg=(t,e)=>{const m=$('#msg');m.textContent=t||'';m.className=e===2?'w':e?'e':''};
+const bub=q=>GX[(q/10)|0].map(x=>[x,GY[q%10]]);
+/* ---- kunci ---- */
+function parseKey(t){t=t.toUpperCase();if(/\d/.test(t)){const o=[];for(const m of t.matchAll(/(\d+)\s*[-.:=)]*\s*([A-D])/g))o[+m[1]-1]=m[2];return Array.from(o,x=>x||'?')}return[...t.replace(/[^A-D]/g,'')]}
+function setKey(){const k=parseKey($('#kunci').value);if(!k.length||k.length>50||k.includes('?')){KEY=[];$('#ki').textContent=k.includes('?')?'Ada nomor kunci yang kosong':k.length>50?'Maksimal 50 soal':'Belum ada kunci';return false}
+ KEY=k;$('#ki').textContent=k.length+' soal';try{localStorage.setItem('ljus_k',$('#kunci').value)}catch(e){}return true}
+try{$('#kunci').value=localStorage.getItem('ljus_k')||'';setKey()}catch(e){}
+$('#bk').onclick=()=>{if(setKey())msg('Kunci tersimpan: '+KEY.length+' soal.');else msg('Kunci belum valid (huruf A–D, maksimal 50 soal).',1)};
+/* ---- foto + penyelarasan sudut ---- */
+async function load(f){if(!setKey()){msg('Isi dan simpan kunci jawaban dulu.',1);return}
+ let bm;try{bm=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){msg('File gambar tidak bisa dibuka.',1);return}
+ const k=Math.min(1,2200/Math.max(bm.width,bm.height));SRC.width=Math.round(bm.width*k);SRC.height=Math.round(bm.height*k);SRC.getContext('2d').drawImage(bm,0,0,SRC.width,SRC.height);bm.close();
+ SRCL='file';initPT();$('#ed').hidden=false;$('#hs').hidden=true;msg('');edraw();$('#ed').scrollIntoView({behavior:'smooth'})}
+const initPT=()=>{const w=SRC.width,h=SRC.height;PT=[[.1,.08],[.9,.08],[.9,.92],[.1,.92]].map(p=>[p[0]*w,p[1]*h])};
+['f1','f2'].forEach(i=>$('#'+i).onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)load(f).catch(er=>msg('Gagal membuka foto: '+er.message,1))});
+$('#rot').onclick=()=>{const c=document.createElement('canvas');c.width=SRC.height;c.height=SRC.width;const x=c.getContext('2d');x.translate(c.width,0);x.rotate(Math.PI/2);x.drawImage(SRC,0,0);SRC.width=c.width;SRC.height=c.height;SRC.getContext('2d').drawImage(c,0,0);initPT();edraw()};
+function edraw(){const c=$('#ec'),w=c.clientWidth||640,d=devicePixelRatio||1,k=w*d/SRC.width;c.width=w*d;c.height=SRC.height*k;const g=c.getContext('2d');g.drawImage(SRC,0,0,c.width,c.height);
+ g.fillStyle='#0006';g.fillRect(0,0,c.width,c.height);g.save();g.beginPath();PT.forEach((p,i)=>i?g.lineTo(p[0]*k,p[1]*k):g.moveTo(p[0]*k,p[1]*k));g.closePath();g.clip();g.drawImage(SRC,0,0,c.width,c.height);g.restore();
+ g.lineWidth=2.5*d;g.strokeStyle='#2dd4bf';g.beginPath();PT.forEach((p,i)=>i?g.lineTo(p[0]*k,p[1]*k):g.moveTo(p[0]*k,p[1]*k));g.closePath();g.stroke();
+ PT.forEach((p,i)=>{g.beginPath();g.arc(p[0]*k,p[1]*k,16*d,0,7);g.fillStyle='#2dd4bfcc';g.fill();g.strokeStyle='#fff';g.stroke();g.fillStyle='#04201c';g.font='bold '+14*d+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillText(i+1,p[0]*k,p[1]*k)});
+ if(drag>=0){const p=PT[drag],r=56*d,cx=p[0]*k>c.width/2?r+8*d:c.width-r-8*d,cy=r+8*d;g.save();g.beginPath();g.arc(cx,cy,r,0,7);g.clip();g.fillStyle='#000';g.fill();g.drawImage(SRC,p[0]-24,p[1]-24,48,48,cx-r,cy-r,2*r,2*r);g.restore();g.strokeStyle='#fff';g.lineWidth=2*d;g.beginPath();g.arc(cx,cy,r,0,7);g.moveTo(cx-r/2,cy);g.lineTo(cx+r/2,cy);g.moveTo(cx,cy-r/2);g.lineTo(cx,cy+r/2);g.stroke()}}
+const ev=e=>{const b=$('#ec').getBoundingClientRect(),k=SRC.width/b.width;return[(e.clientX-b.left)*k,(e.clientY-b.top)*k,k]};
+$('#ec').onpointerdown=e=>{const[x,y,k]=ev(e);let m=-1,md=60*k;PT.forEach((p,i)=>{const d=Math.hypot(p[0]-x,p[1]-y);if(d<md){md=d;m=i}});if(m<0)return;drag=m;e.target.setPointerCapture(e.pointerId);PT[m]=[x,y];edraw()};
+$('#ec').onpointermove=e=>{if(drag<0)return;const[x,y]=ev(e);PT[drag]=[Math.max(0,Math.min(SRC.width,x)),Math.max(0,Math.min(SRC.height,y))];edraw()};
+$('#ec').onpointerup=$('#ec').onpointercancel=()=>{drag=-1;edraw()};addEventListener('resize',()=>{if(!$('#ed').hidden)edraw()});
+/* ---- luruskan + baca ---- */
+function homog(a,b){const A=[],B=[];for(let i=0;i<4;i++){const[x,y]=a[i],[u,v]=b[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);B.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);B.push(v)}
+ for(let i=0;i<8;i++){let m=i;for(let r=i+1;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[B[i],B[m]]=[B[m],B[i]];for(let r=0;r<8;r++)if(r!=i){const f=A[r][i]/A[i][i];for(let c=i;c<8;c++)A[r][c]-=f*A[i][c];B[r]-=f*B[i]}}return B.map((v,i)=>v/A[i][i])}
+function warp(){const sw=SRC.width,sh=SRC.height,sd=SRC.getContext('2d').getImageData(0,0,sw,sh).data,h=homog([[0,0],[W,0],[W,H],[0,H]],PT),g=new Uint8Array(W*H),L=i=>.299*sd[i]+.587*sd[i+1]+.114*sd[i+2];
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=h[6]*x+h[7]*y+1,u=(h[0]*x+h[1]*y+h[2])/d,v=(h[3]*x+h[4]*y+h[5])/d;if(u<0||v<0||u>=sw-1||v>=sh-1){g[y*W+x]=255;continue}
+  const x0=u|0,y0=v|0,fx=u-x0,fy=v-y0,i=(y0*sw+x0)*4,j=i+sw*4;g[y*W+x]=L(i)*(1-fx)*(1-fy)+L(i+4)*fx*(1-fy)+L(j)*(1-fx)*fy+L(j+4)*fx*fy}return g}
+const RP=Array.from({length:12},(_,k)=>[Math.cos(k*Math.PI/6)*RR,Math.sin(k*Math.PI/6)*RR]);
+const px=(x,y)=>{x=Math.round(x);y=Math.round(y);return x<0||y<0||x>=W||y>=H?255:WG[y*W+x]};
+const ring=(bs,ox,oy)=>{let s=0;for(const[x,y]of bs)for(const[a,c]of RP)s+=px(x+ox+a,y+oy+c);return s};
+function inner(x,y){let s=0,n=0;for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++)if(dx*dx+dy*dy<=30){s+=px(x+dx,y+dy);n++}return s/n}
+/* cari pergeseran: global dulu (±36), lalu per blok 5 baris (±8) agar tahan kertas melengkung */
+function align(){const all=[];for(let q=0;q<50;q++)all.push(...bub(q));let bo=[0,0],bs=1e12;
+ for(let oy=-36;oy<=36;oy+=2)for(let ox=-36;ox<=36;ox+=2){const s=ring(all,ox,oy);if(s<bs){bs=s;bo=[ox,oy]}}
+ POS=Array.from({length:50},()=>null);let tot=0,cnt=0;
+ for(let g=0;g<5;g++)for(let hf=0;hf<2;hf++){const qs=[];for(let r=hf*5;r<hf*5+5;r++)qs.push(g*10+r);const bs2=qs.flatMap(bub);let b2=[0,0],s2=1e12;
+  for(let oy=bo[1]-8;oy<=bo[1]+8;oy++)for(let ox=bo[0]-8;ox<=bo[0]+8;ox++){const s=ring(bs2,ox,oy);if(s<s2){s2=s;b2=[ox,oy]}}
+  qs.forEach(q=>POS[q]=bub(q).map(p=>[p[0]+b2[0],p[1]+b2[1]]));tot+=s2;cnt+=bs2.length*12}return tot/cnt}
+async function baca(){if(!setKey()){msg('Isi dan simpan kunci jawaban dulu.',1);return}
+ msg('Membaca lembar…');$('#go').disabled=true;await new Promise(r=>setTimeout(r,40));
+ try{WG=warp();const rg=align(),n=KEY.length,M=[],all=[];
+  for(let q=0;q<50;q++){M[q]=POS[q].map(p=>inner(p[0],p[1]));all.push(...M[q])}
+  all.sort((a,b)=>a-b);const bg=all[Math.floor(all.length*.9)];
+  const T1=.30,T2=.15,qs=[];
+  for(let q=0;q<n;q++){const d=M[q].map(m=>Math.max(0,(bg-m)/bg)),o=[0,1,2,3].sort((a,b)=>d[b]-d[a]),t=d[o[0]],s=d[o[1]],top=LT[o[0]];
+   if(t>=T1&&s<Math.max(T2,.5*t))qs.push({ans:top,st:'ok'});
+   else if(t>=T1)qs.push({ans:null,st:'ragu',why:'dua bulatan terisi',cand:[top,LT[o[1]]]});
+   else if(t>=T2)qs.push({ans:null,st:'ragu',why:'tanda tipis',cand:[top]});
+   else qs.push({ans:null,st:'kosong'})}
+  R={n,q:qs};render();$('#hs').hidden=false;
+  msg(rg/bg>.93?'Bulatan lembar tidak terdeteksi dengan yakin. Periksa letak keempat titik sudut dan baca ulang.':'',2);
+  $('#hs').scrollIntoView({behavior:'smooth'});return true}
+ catch(e){msg('Gagal membaca lembar: '+e.message,1);return false}finally{$('#go').disabled=false}}
+$('#go').onclick=baca;
+/* ---- tampilan ---- */
+const st=q=>{const r=R.q[q];return r.st==='ragu'?'r':r.ans===KEY[q]?'b':'s'};
+const fmt=v=>String(Math.round(v*10)/10).replace('.',',');
+const nilai=(b,n)=>(b/n)*(+$('#nmax').value||100);
+function render(){const L={b:[],s:[],r:[]};for(let q=0;q<R.n;q++)L[st(q)].push(q);
+ $('#cr').textContent=L.r.length;$('#cs').textContent=L.s.length;$('#cb2').textContent=L.b.length;$('#nb').textContent=L.b.length;$('#ns').textContent=L.s.length;$('#nr').textContent=L.r.length;
+ const fin=!L.r.length,mx=+$('#nmax').value||100;
+ $('#sk').innerHTML='<div style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span class="mu">'+(fin?'Nilai akhir':'Nilai sementara')+'</span><b style="font-size:44px;line-height:1">'+fmt(nilai(L.b.length,R.n))+'</b><span>/ '+mx+'</span>'+(fin?'<span class="tag sb">Final</span>':'<span class="tag sr">Selesaikan '+L.r.length+' nomor ragu</span>')+'</div>'+(fin?'':'<div class="mu">Rentang: '+fmt(nilai(L.b.length,R.n))+' – '+fmt(nilai(L.b.length+L.r.length,R.n))+'</div>');
+ const chip=(q,c,t)=>'<button class="chip '+c+'" onclick="RL.pick('+q+')">'+(q+1)+(t?' · '+t:'')+'</button>',ans=q=>R.q[q].ans||'kosong',em='<span class="mu">Tidak ada.</span>';
+ $('#lr').innerHTML=L.r.map(q=>chip(q,'r',R.q[q].why+' ('+R.q[q].cand.join('/')+'?)')).join('')||em;
+ $('#ls').innerHTML=L.s.map(q=>chip(q,'s',ans(q)+'→'+KEY[q])).join('')||em;$('#lb').innerHTML=L.b.map(q=>chip(q,'b',ans(q))).join('')||em;draw()}
+function draw(){const x0=70,y0=1020,w=900,h=310,c=$('#oc');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=WG[(y0+y)*W+x0+x],i=(y*w+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);g.lineWidth=3.5;
+ const P=(q,i)=>[POS[q][i][0]-x0,POS[q][i][1]-y0];
+ for(let q=0;q<R.n;q++){const s=st(q),r=R.q[q],k=LT.indexOf(KEY[q]);g.setLineDash([]);
+  if(s==='r'){g.strokeStyle='#d97706';const a=P(q,0),b=P(q,3);g.strokeRect(a[0]-14,a[1]-14,b[0]-a[0]+28,28)}
+  else if(s==='b'){g.strokeStyle='#16a34a';const p=P(q,k);g.beginPath();g.arc(p[0],p[1],14,0,7);g.stroke()}
+  else{g.strokeStyle='#dc2626';if(r.ans){const p=P(q,LT.indexOf(r.ans));g.beginPath();g.arc(p[0],p[1],14,0,7);g.stroke()}else{const a=P(q,0),b=P(q,3);g.strokeRect(a[0]-14,a[1]-14,b[0]-a[0]+28,28)}
+   g.strokeStyle='#16a34a';g.setLineDash([4,3]);const p=P(q,k);g.strokeRect(p[0]-12,p[1]-12,24,24)}}
+ c.onclick=e=>{const b=c.getBoundingClientRect(),X=(e.clientX-b.left)*w/b.width+x0,Y=(e.clientY-b.top)*h/b.height+y0;let m=-1,md=1e9;for(let q=0;q<R.n;q++){const d=Math.hypot(POS[q][1][0]+12-X,POS[q][0][1]-Y)+(X<POS[q][0][0]-30||X>POS[q][3][0]+60?1e6:0);if(d<md){md=d;m=q}}if(m>=0&&md<1e5)pick(m)}}
+function pick(q){SEL=q;const r=R.q[q];$('#rt').textContent='Nomor '+(q+1)+' · kunci '+KEY[q]+' · terbaca: '+(r.st==='ragu'?'ragu ('+r.why+')':r.ans||'kosong')+'. Pilih jawaban siswa:';
+ $('#rl').innerHTML=LT.split('').map(l=>'<button onclick="RL.setA('+q+',\''+l+'\')">'+l+'</button>').join('')+'<button class="t" onclick="RL.setA('+q+',null)">Kosong</button><button class="t" onclick="RL.cl()">Tutup</button>';$('#rs').hidden=false}
+function setA(q,a){R.q[q].ans=a;R.q[q].st=a?'ok':'kosong';$('#rs').hidden=true;render()}
+$('#zm').onclick=()=>{const z=$('#zw').classList.toggle('zoom');$('#zm').textContent=z?'Perkecil':'Perbesar'};
+$('#nmax').oninput=()=>{if(R)render()};
+/* ---- rekap (hanya memori) ---- */
+function rekap(){$('#rk').hidden=!REK.length;$('#rb').innerHTML=REK.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r.nama.replace(/[<&]/g,'')+'</td><td class="n">'+r.b+'</td><td class="n">'+r.s+'</td><td class="n"><b>'+fmt(r.v)+'</b></td><td><button class="sm" aria-label="Hapus baris '+(i+1)+'" onclick="RL.del('+i+')">✕</button></td></tr>').join('')}
+$('#sv').onclick=()=>{if(!R)return;let b=0;for(let q=0;q<R.n;q++)if(st(q)==='b')b++;REK.push({nama:$('#nama').value.trim()||'Siswa '+(REK.length+1),b,s:R.n-b,v:nilai(b,R.n)});rekap();$('#sv').textContent='Tersimpan ✓';setTimeout(()=>$('#sv').textContent='Simpan ke rekap',1500)};
+$('#nx').onclick=()=>{R=null;$('#hs').hidden=true;$('#rs').hidden=true;$('#ed').hidden=true;$('#nama').value='';msg('');if(SRCL==='cam'&&Cam.ok)camL();else $('#c2').scrollIntoView({behavior:'smooth'})};
+const tsv=s=>'No'+s+'Nama'+s+'Benar'+s+'Salah'+s+'Nilai\n'+REK.map((r,i)=>[i+1,r.nama,r.b,r.s,fmt(r.v)].join(s)).join('\n');
+$('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(tsv('\t'));$('#cp').textContent='Tersalin ✓'}catch(e){$('#cp').textContent='Gagal menyalin'}setTimeout(()=>$('#cp').textContent='Salin',1500)};
+$('#dl').onclick=()=>{const u=URL.createObjectURL(new Blob(['\ufeff'+tsv(';')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='rekap-ljus.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
+
+/* ---- kamera langsung (modul Cam) ---- */
+const CAMOK=Cam.ok;$('#bc').hidden=$('#bcn').hidden=!CAMOK;$('#lf1').hidden=CAMOK;if(CAMOK)$('#ph').style.gridTemplateColumns='1fr';
+const ALL=[],GP=[];for(let q=0;q<50;q++)ALL.push(...bub(q));GX.forEach(gx=>{for(let i=0;i<3;i++)GY.forEach(y=>GP.push([(gx[i]+gx[i+1])/2,y]))});
+/* kertas dianggap pas bingkai bila cincin bulatan jauh lebih gelap daripada celah di antaranya (ambang .925 perlu disetel dengan lembar nyata) */
+function fit(g,w,h,fr){const X0=fr[0]*w,Y0=fr[1]*h,sx=fr[2]*w/W,sy=fr[3]*h/H,at=(x,y)=>{x=Math.round(X0+x*sx);y=Math.round(Y0+y*sy);return x<0||y<0||x>=w||y>=h?255:g[y*w+x]};
+ let best=2,bo=null;for(let oy=-24;oy<=24;oy+=4)for(let ox=-24;ox<=24;ox+=4){let a=0,b=0;for(const[x,y]of ALL)for(const[p,q]of RP)a+=at(x+ox+p,y+oy+q);for(const[x,y]of GP)b+=at(x+ox,y+oy);const r=(a/(ALL.length*12))/Math.max(1,b/GP.length);if(r<best){best=r;bo=[ox/W,oy/H]}}
+ return best<.925?[bo]:null}
+function camL(){if(!setKey()){msg('Isi dan simpan kunci jawaban dulu.',1);return}
+ Cam.open({aspect:W/H,size:960,hint:'Cocokkan tepi kertas dengan bingkai',detect:fit,
+  read:async(bm,fr)=>{const k=Math.min(1,2200/Math.max(bm.width,bm.height));SRC.width=Math.round(bm.width*k);SRC.height=Math.round(bm.height*k);SRC.getContext('2d').drawImage(bm,0,0,SRC.width,SRC.height);
+   const[x,y,w,h]=fr.map(v=>v*k);PT=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];SRCL='cam';$('#ed').hidden=true;return await baca()?true:($('#msg').textContent||'Gagal membaca lembar.')},
+  onError:t=>{$('#lf1').hidden=false;msg(t,1)}})}
+$('#bc').onclick=camL;
+window.RL={pick,setA,cl:()=>{$('#rs').hidden=true},del:i=>{REK.splice(i,1);rekap()}};
+})();
+</script>
+<script>
+(function(){const T={A:document.getElementById('appA'),L:document.getElementById('appL')};
+function tab(k){for(const i in T){T[i].hidden=i!==k;const b=document.getElementById('t'+i);b.setAttribute('aria-selected',i===k);b.classList.toggle('pri',i===k)}try{localStorage.setItem('pj_app',k)}catch(e){}}
+document.getElementById('tA').onclick=()=>tab('A');document.getElementById('tL').onclick=()=>tab('L');
+let k='A';try{k=localStorage.getItem('pj_app')==='L'?'L':'A'}catch(e){}if(location.hash==='#ljus')k='L';tab(k)})();
 </script></body></html>
