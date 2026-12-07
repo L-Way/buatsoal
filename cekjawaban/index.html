@@ -95,7 +95,11 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;b
 <div class="row2" style="margin-top:10px"><button id="rot">⟳ Putar foto</button><button id="go" class="pri">Baca lembar</button></div></div>
 <ul class="mu" style="margin:12px 0 0;padding-left:20px;font-size:13.5px"><li>Foto terang, tegak lurus, tanpa bayangan</li><li>Sudut kertas tidak perlu pas; penyelarasan bulatan dilakukan otomatis</li><li>Jawaban yang meragukan ditandai kuning untuk Anda tentukan</li></ul></section>
 <section id="hs" hidden>
-<div class="card"><label class="mu" for="nama">Nama siswa (opsional, untuk rekap)</label><input id="nama" type="text" autocomplete="off" style="margin:4px 0 6px"><div id="sk"></div>
+<div class="card"><h3 style="margin-bottom:8px">Identitas siswa <span class="mu" style="font-weight:400">(terbaca dari bulatan; periksa dan koreksi bila perlu)</span></h3>
+<label class="mu" for="nama">Nama</label><input id="nama" type="text" autocomplete="off" style="margin:4px 0 8px">
+<div class="row2"><div><label class="mu" for="nopes">No. peserta</label><input id="nopes" type="text" autocomplete="off" style="margin-top:4px"></div><div><label class="mu" for="tgl">Tanggal lahir</label><input id="tgl" type="text" autocomplete="off" style="margin-top:4px"></div></div>
+<details class="g" style="margin-top:10px"><summary><span>Periksa pembacaan identitas</span></summary><p class="mu" style="margin:0 0 6px">Hijau = terbaca, kuning = ragu (tampil ? di isian). Ganti ? atau _ dengan nilai yang benar.</p><div class="zw"><canvas id="ic"></canvas></div></details>
+<div id="sk" style="margin-top:12px"></div>
 <div class="sum"><div class="sb"><b id="nb">0</b>✓ Benar</div><div class="ss"><b id="ns">0</b>✗ Salah</div><div class="sr"><b id="nr">0</b>? Ragu</div></div>
 <details class="g" open><summary class="r"><span>? Ragu — ketuk untuk memilih</span><em id="cr">0</em></summary><div class="chips" id="lr"></div></details>
 <details class="g" open><summary class="s"><span>✗ Salah — siswa → kunci</span><em id="cs">0</em></summary><div class="chips" id="ls"></div></details>
@@ -103,7 +107,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;b
 <div class="row2"><button id="sv" class="big">Simpan ke rekap</button><button id="nx" class="pri big">Lembar berikutnya</button></div></div>
 <div class="card"><div class="vh"><h3>Hasil pembacaan</h3><button id="zm" class="sm">Perbesar</button></div><p class="mu" style="margin:0 0 8px">Hijau = benar · merah = salah (kotak putus hijau = kunci) · kuning = ragu. Ketuk baris untuk mengubah.</p><div class="zw" id="zw"><canvas id="oc"></canvas></div></div>
 </section>
-<section class="card" id="rk" hidden><div class="vh"><h2 style="margin:0">Rekap sesi ini</h2><span><button id="cp" class="sm">Salin</button> <button id="dl" class="sm">Unduh CSV</button></span></div><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Nama</th><th class="n">Benar</th><th class="n">Salah</th><th class="n">Nilai</th><th></th></tr></thead><tbody id="rb"></tbody></table></div><p class="mu" style="margin:8px 0 0">Rekap hanya di memori dan hilang bila halaman ditutup. Salin atau unduh dulu.</p></section>
+<section class="card" id="rk" hidden><div class="vh"><h2 style="margin:0">Rekap sesi ini</h2><span><button id="cp" class="sm">Salin</button> <button id="dl" class="sm">Unduh CSV</button></span></div><div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Nama</th><th>No. peserta</th><th class="n">Benar</th><th class="n">Salah</th><th class="n">Nilai</th><th></th></tr></thead><tbody id="rb"></tbody></table></div><p class="mu" style="margin:8px 0 0">Rekap hanya di memori dan hilang bila halaman ditutup. Salin atau unduh dulu.</p></section>
 </main>
 <div id="rs" hidden role="dialog" aria-label="Pilih jawaban"><div class="in"><b id="rt"></b><div id="rl"></div></div></div></div>
 <div id="kam" role="dialog" aria-modal="true" aria-label="Kamera pemindai lembar jawaban" hidden><video id="kv" playsinline muted autoplay></video><div id="kf"><b></b><b></b><b></b><b></b></div>
@@ -328,17 +332,51 @@ function warp(){const sw=SRC.width,sh=SRC.height,sd=SRC.getContext('2d').getImag
 const RP=Array.from({length:12},(_,k)=>[Math.cos(k*Math.PI/6)*RR,Math.sin(k*Math.PI/6)*RR]);
 const px=(x,y)=>{x=Math.round(x);y=Math.round(y);return x<0||y<0||x>=W||y>=H?255:WG[y*W+x]};
 const ring=(bs,ox,oy)=>{let s=0;for(const[x,y]of bs)for(const[a,c]of RP)s+=px(x+ox+a,y+oy+c);return s};
+/* ---- penentuan letak bulatan: kasar (global) -> per bulatan (tepi cincin) -> kecocokan affine per kelompok ---- */
+const OR=Array.from({length:12},(_,k)=>[Math.cos(k*Math.PI/6+.26)*13,Math.sin(k*Math.PI/6+.26)*13]);
 function inner(x,y){let s=0,n=0;for(let dy=-5;dy<=5;dy++)for(let dx=-5;dx<=5;dx++)if(dx*dx+dy*dy<=30){s+=px(x+dx,y+dy);n++}return s/n}
-/* cari pergeseran: global dulu (±36), lalu per blok 5 baris (±8) agar tahan kertas melengkung */
-function align(){const all=[];for(let q=0;q<50;q++)all.push(...bub(q));let bo=[0,0],bs=1e12;
- for(let oy=-36;oy<=36;oy+=2)for(let ox=-36;ox<=36;ox+=2){const s=ring(all,ox,oy);if(s<bs){bs=s;bo=[ox,oy]}}
- POS=Array.from({length:50},()=>null);let tot=0,cnt=0;
- for(let g=0;g<5;g++)for(let hf=0;hf<2;hf++){const qs=[];for(let r=hf*5;r<hf*5+5;r++)qs.push(g*10+r);const bs2=qs.flatMap(bub);let b2=[0,0],s2=1e12;
-  for(let oy=bo[1]-8;oy<=bo[1]+8;oy++)for(let ox=bo[0]-8;ox<=bo[0]+8;ox++){const s=ring(bs2,ox,oy);if(s<s2){s2=s;b2=[ox,oy]}}
-  qs.forEach(q=>POS[q]=bub(q).map(p=>[p[0]+b2[0],p[1]+b2[1]]));tot+=s2;cnt+=bs2.length*12}return tot/cnt}
+const edge=(x,y)=>{let a=0,b=0;for(let k=0;k<12;k++){a+=px(x+RP[k][0],y+RP[k][1]);b+=px(x+OR[k][0],y+OR[k][1])}return a-b}; /* cincin gelap, sekitarnya terang -> makin kecil makin pas */
+function coarse(bs){let bo=[0,0],b0=1e12;for(let oy=-40;oy<=40;oy+=2)for(let ox=-40;ox<=40;ox+=2){let s=0;for(const[x,y]of bs)s+=edge(x+ox,y+oy);if(s<b0){b0=s;bo=[ox,oy]}}return bo}
+function snap(bs,ox,oy,R){return bs.map(([x,y])=>{let s0=1e9,bx=0,by=0;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const s=edge(x+ox+dx,y+oy+dy);if(s<s0){s0=s;bx=dx;by=dy}}return[x+ox+bx,y+oy+by]})}
+function lsq(S,T,idx){const m=[[0,0,0],[0,0,0],[0,0,0]],u=[0,0,0],v=[0,0,0];
+ for(const i of idx){const[x,y]=S[i],[X,Y]=T[i],r=[x,y,1];for(let a=0;a<3;a++){for(let b=0;b<3;b++)m[a][b]+=r[a]*r[b];u[a]+=r[a]*X;v[a]+=r[a]*Y}}
+ const sol=B=>{const M=m.map((r,i)=>[...r,B[i]]);for(let i=0;i<3;i++){let p=i;for(let r=i+1;r<3;r++)if(Math.abs(M[r][i])>Math.abs(M[p][i]))p=r;[M[i],M[p]]=[M[p],M[i]];for(let r=0;r<3;r++)if(r!=i){const f=M[r][i]/M[i][i];for(let c=i;c<4;c++)M[r][c]-=f*M[i][c]}}return M.map((r,i)=>r[3]/r[i])};
+ const A=sol(u),B=sol(v);return p=>[A[0]*p[0]+A[1]*p[1]+A[2],B[0]*p[0]+B[1]*p[1]+B[2]]}
+/* kecocokan affine yang membuang titik pencilan */
+function affine(S,T){let idx=S.map((_,i)=>i),f=lsq(S,T,idx);for(let it=0;it<3;it++){const r=S.map((p,i)=>{const q=f(p);return Math.hypot(q[0]-T[i][0],q[1]-T[i][1])}),sr=[...r].sort((a,b)=>a-b),th=Math.max(2,2.5*sr[sr.length>>1]);
+ idx=r.map((v,i)=>v<=th?i:-1).filter(i=>i>=0);if(idx.length<Math.min(8,S.length)){idx=S.map((_,i)=>i);break}f=lsq(S,T,idx)}return f}
+/* kisi identitas: nama 20 kolom × A–Z, nomor peserta 9 kolom × 0–9, tanggal lahir 6 kolom × 0–9 (koordinat lembar 1000×1540) */
+const DY=Array.from({length:10},(_,d)=>326+24.25*d);
+function gmeta(xs,ys,dx,dy,no){const nc=xs.length,nr=ys.length,b=[],bd=[],ex=[];ys.forEach((y,r)=>xs.forEach((x,c)=>{b.push([x,y]);ex.push(!!(no&&no(c,r)));bd.push(r==0||r==nr-1||c==0||c==nc-1)}));
+ return{b,bd,ex,mg:[...xs.map(x=>[x,ys[0]-dy]),...xs.map(x=>[x,ys[nr-1]+dy]),...ys.map(y=>[xs[0]-dx,y]),...ys.map(y=>[xs[nc-1]+dx,y])]}}
+const GRD={n:gmeta(Array.from({length:20},(_,j)=>55+23.26*j),Array.from({length:26},(_,i)=>306.5+24.46*i),23.3,24.46),p:gmeta([521,544,591,614,637,682,705,728,774],DY,23.3,24.25,(c,r)=>c==8&&r<2),t:gmeta([820,844,867,889,912,936],DY,23.3,24.25,(c,r)=>(c==0&&r>3)||(c==2&&r>1))} /* sebagian kolom angka memang tidak punya bulatan */;
+let POSG={};
+function locate(){const bsA=[];for(let q=0;q<50;q++)bsA.push(...bub(q));
+ const[ox,oy]=coarse(bsA),sn=snap(bsA,ox,oy,9),T=affine(bsA,sn);POS=Array.from({length:50},()=>[]);const ed=[];
+ for(let g=0;g<5;g++)for(let hf=0;hf<2;hf++){const ids=[];for(let r=hf*5;r<hf*5+5;r++)for(let i=0;i<4;i++)ids.push((g*10+r)*4+i);
+  const B=ids.map(k=>bsA[k]);let f=affine(B,ids.map(k=>sn[k]));f=affine(B,snap(B.map(f),0,0,4));  /* putaran kedua: perhalus di sekitar hasil pertama */
+  ids.forEach((k,j)=>{const p=f(B[j]);POS[(k/4)|0][k%4]=p;ed.push(edge(p[0],p[1])/12)})}
+ POSG={};let c0=[0,0];for(const k of['n','p','t']){const G=GRD[k],b=G.b.map(T),mg=G.mg.map(T);let bo=[0,0],b0=1e12;
+  /* cari di sekitar hasil kisi nama (kisi lain di kertas yang sama bergeser serupa); rentang < setengah jarak bulatan agar tidak tertukar baris/kolom */
+  for(let oy=c0[1]-13;oy<=c0[1]+13;oy+=1)for(let ox=c0[0]-13;ox<=c0[0]+13;ox+=1){let e=0;for(let i=0;i<b.length;i++)e+=G.ex[i]?0:G.bd[i]?edge(b[i][0]+ox,b[i][1]+oy):(i%3?0:.3*edge(b[i][0]+ox,b[i][1]+oy));for(const m of mg)e-=edge(m[0]+ox,m[1]+oy);if(e<b0){b0=e;bo=[ox,oy]}}
+  if(k==='n')c0=bo;let f=affine(b,snap(b,bo[0],bo[1],7));f=affine(b,snap(b.map(f),0,0,3));POSG[k]=b.map(f)}
+ ed.sort((a,b)=>a-b);return ed[ed.length>>1]}   /* mutu penyelarasan: makin negatif makin yakin */
+function readGrid(P,nc,nr){const m=P.map(p=>inner(p[0],p[1])),s=[...m].sort((a,b)=>a-b),bg=s[Math.floor(s.length*.9)],d=m.map(v=>Math.max(0,(bg-v)/bg)),rm=[];
+ for(let r=0;r<nr;r++){const a=d.slice(r*nc,r*nc+nc).sort((x,y)=>x-y);rm.push(a[a.length>>1])} /* kurangi huruf/angka cetak di dalam bulatan */
+ const out=[];for(let c=0;c<nc;c++){const v=[];for(let r=0;r<nr;r++)v.push(d[r*nc+c]-rm[r]);const o=v.map((_,i)=>i).sort((a,b)=>v[b]-v[a]),t=v[o[0]],s2=v[o[1]];
+  out.push(t>=.28&&s2<Math.max(.14,.5*t)?{i:o[0],st:'ok'}:t>=.14?{i:o[0],st:'ragu'}:{i:-1,st:'kosong'})}return out}
+function ident(){const rn=readGrid(POSG.n,20,26),rp=readGrid(POSG.p,9,10),rt=readGrid(POSG.t,6,10),
+ L=c=>c.st==='kosong'?' ':c.st==='ragu'?'?':String.fromCharCode(65+c.i),D=c=>c.st==='kosong'?'_':c.st==='ragu'?'?':String(c.i),
+ nama=rn.map(L).join('').replace(/ {2,}/g,' ').trim(),p=rp.map(D).join(''),t=rt.map(D).join('');
+ return{nama,no:/^_+$/.test(p)?'':p.slice(0,2)+'-'+p.slice(2,5)+'-'+p.slice(5,8)+'-'+p[8],tgl:/^_+$/.test(t)?'':t.slice(0,2)+'-'+t.slice(2,4)+'-'+t.slice(4),cells:[[rn,POSG.n,20],[rp,POSG.p,9],[rt,POSG.t,6]]}}
+
+function showIdent(){const d=ident();$('#nama').value=d.nama;$('#nopes').value=d.no;$('#tgl').value=d.tgl;
+ const x0=40,y0=290,w=940,h=660,c=$('#ic');c.width=w;c.height=h;const g=c.getContext('2d'),im=g.createImageData(w,h);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=WG[(y0+y)*W+x0+x],i=(y*w+x)*4;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}g.putImageData(im,0,0);g.lineWidth=3;
+ for(const[cells,P,nc]of d.cells)cells.forEach((cell,j)=>{if(cell.st==='kosong')return;const p=P[cell.i*nc+j];g.strokeStyle=cell.st==='ok'?'#16a34a':'#d97706';g.beginPath();g.arc(p[0]-x0,p[1]-y0,13,0,7);g.stroke()})}
 async function baca(){if(!setKey()){msg('Isi dan simpan kunci jawaban dulu.',1);return}
  msg('Membaca lembar…');$('#go').disabled=true;await new Promise(r=>setTimeout(r,40));
- try{WG=warp();const rg=align(),n=KEY.length,M=[],all=[];
+ try{WG=warp();const rg=locate(),n=KEY.length,M=[],all=[];
   for(let q=0;q<50;q++){M[q]=POS[q].map(p=>inner(p[0],p[1]));all.push(...M[q])}
   all.sort((a,b)=>a-b);const bg=all[Math.floor(all.length*.9)];
   const T1=.30,T2=.15,qs=[];
@@ -347,8 +385,8 @@ async function baca(){if(!setKey()){msg('Isi dan simpan kunci jawaban dulu.',1);
    else if(t>=T1)qs.push({ans:null,st:'ragu',why:'dua bulatan terisi',cand:[top,LT[o[1]]]});
    else if(t>=T2)qs.push({ans:null,st:'ragu',why:'tanda tipis',cand:[top]});
    else qs.push({ans:null,st:'kosong'})}
-  R={n,q:qs};render();$('#hs').hidden=false;
-  msg(rg/bg>.93?'Bulatan lembar tidak terdeteksi dengan yakin. Periksa letak keempat titik sudut dan baca ulang.':'',2);
+  R={n,q:qs};render();showIdent();$('#hs').hidden=false;
+  msg(rg>-20?'Letak bulatan kurang yakin. Geser keempat titik sudut lebih tepat ke sudut kertas lalu baca ulang.':'',2);
   $('#hs').scrollIntoView({behavior:'smooth'});return true}
  catch(e){msg('Gagal membaca lembar: '+e.message,1);return false}finally{$('#go').disabled=false}}
 $('#go').onclick=baca;
@@ -378,10 +416,10 @@ function setA(q,a){R.q[q].ans=a;R.q[q].st=a?'ok':'kosong';$('#rs').hidden=true;r
 $('#zm').onclick=()=>{const z=$('#zw').classList.toggle('zoom');$('#zm').textContent=z?'Perkecil':'Perbesar'};
 $('#nmax').oninput=()=>{if(R)render()};
 /* ---- rekap (hanya memori) ---- */
-function rekap(){$('#rk').hidden=!REK.length;$('#rb').innerHTML=REK.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r.nama.replace(/[<&]/g,'')+'</td><td class="n">'+r.b+'</td><td class="n">'+r.s+'</td><td class="n"><b>'+fmt(r.v)+'</b></td><td><button class="sm" aria-label="Hapus baris '+(i+1)+'" onclick="RL.del('+i+')">✕</button></td></tr>').join('')}
-$('#sv').onclick=()=>{if(!R)return;let b=0;for(let q=0;q<R.n;q++)if(st(q)==='b')b++;REK.push({nama:$('#nama').value.trim()||'Siswa '+(REK.length+1),b,s:R.n-b,v:nilai(b,R.n)});rekap();$('#sv').textContent='Tersimpan ✓';setTimeout(()=>$('#sv').textContent='Simpan ke rekap',1500)};
-$('#nx').onclick=()=>{R=null;$('#hs').hidden=true;$('#rs').hidden=true;$('#ed').hidden=true;$('#nama').value='';msg('');if(SRCL==='cam'&&Cam.ok)camL();else $('#c2').scrollIntoView({behavior:'smooth'})};
-const tsv=s=>'No'+s+'Nama'+s+'Benar'+s+'Salah'+s+'Nilai\n'+REK.map((r,i)=>[i+1,r.nama,r.b,r.s,fmt(r.v)].join(s)).join('\n');
+function rekap(){$('#rk').hidden=!REK.length;$('#rb').innerHTML=REK.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+r.nama.replace(/[<&]/g,'')+'</td><td>'+(r.no||'').replace(/[<&]/g,'')+'</td><td class="n">'+r.b+'</td><td class="n">'+r.s+'</td><td class="n"><b>'+fmt(r.v)+'</b></td><td><button class="sm" aria-label="Hapus baris '+(i+1)+'" onclick="RL.del('+i+')">✕</button></td></tr>').join('')}
+$('#sv').onclick=()=>{if(!R)return;let b=0;for(let q=0;q<R.n;q++)if(st(q)==='b')b++;REK.push({no:$('#nopes').value.trim(),tl:$('#tgl').value.trim(),nama:$('#nama').value.trim()||'Siswa '+(REK.length+1),b,s:R.n-b,v:nilai(b,R.n)});rekap();$('#sv').textContent='Tersimpan ✓';setTimeout(()=>$('#sv').textContent='Simpan ke rekap',1500)};
+$('#nx').onclick=()=>{R=null;$('#hs').hidden=true;$('#rs').hidden=true;$('#ed').hidden=true;$('#nama').value=$('#nopes').value=$('#tgl').value='';msg('');if(SRCL==='cam'&&Cam.ok)camL();else $('#c2').scrollIntoView({behavior:'smooth'})};
+const tsv=s=>'No'+s+'Nama'+s+'No. peserta'+s+'Tgl lahir'+s+'Benar'+s+'Salah'+s+'Nilai\n'+REK.map((r,i)=>[i+1,r.nama,r.no,r.tl,r.b,r.s,fmt(r.v)].join(s)).join('\n');
 $('#cp').onclick=async()=>{try{await navigator.clipboard.writeText(tsv('\t'));$('#cp').textContent='Tersalin ✓'}catch(e){$('#cp').textContent='Gagal menyalin'}setTimeout(()=>$('#cp').textContent='Salin',1500)};
 $('#dl').onclick=()=>{const u=URL.createObjectURL(new Blob(['\ufeff'+tsv(';')],{type:'text/csv'})),a=document.createElement('a');a.href=u;a.download='rekap-ljus.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)};
 
